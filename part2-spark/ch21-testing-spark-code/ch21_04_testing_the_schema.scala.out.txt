@@ -1,0 +1,5 @@
+true
+root
+ |-- order_id: integer (nullable = false)
+ |-- amount: double (nullable = false)
+ |-- amount_with_tax: double (nullable = true)

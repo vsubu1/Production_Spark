@@ -1,0 +1,11 @@
+Doubling 8
+Doubling 9
+Doubling 1
+Doubling 2
+Doubling 3
+Doubling 4
+Doubling 5
+Doubling 6
+Doubling 7
+Doubling 10
+3

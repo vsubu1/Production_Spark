@@ -1,0 +1,2 @@
+Parsed price: 45.5
+Could not parse 'abc': NumberFormatException

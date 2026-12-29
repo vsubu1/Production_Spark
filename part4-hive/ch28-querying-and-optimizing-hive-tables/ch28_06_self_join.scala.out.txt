@@ -1,0 +1,9 @@
++--------+-------+
+|employee|manager|
++--------+-------+
+|    Lena|  Anita|
+|     Mei|  Anita|
+|    Ravi|  Anita|
+|   Jonas|   Lena|
+|    Omar|   Lena|
++--------+-------+

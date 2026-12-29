@@ -1,0 +1,8 @@
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [city#2, order_id#1L, amount#3, province#103]
+   +- BroadcastHashJoin [city#2], [city#102], Inner, BuildRight, false, false
+      :- Project [id#0L AS order_id#1L, CASE WHEN ((id#0L % 10) < 8) THEN Toronto WHEN ((id#0L % 10) = 8) THEN Calgary ELSE Vancouver END AS city#2, cast(((id#0L % 50) + 10) as double) AS amount#3]
+      :  +- Range (0, 100000, step=1, splits=4)
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=462]
+         +- LocalTableScan [city#102, province#103]

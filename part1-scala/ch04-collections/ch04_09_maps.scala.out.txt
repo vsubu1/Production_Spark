@@ -1,0 +1,2 @@
+Scala Basics costs $35.0
+Spark Guide costs $50.0

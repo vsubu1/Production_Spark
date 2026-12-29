@@ -1,0 +1,10 @@
+14
+root
+ |-- order_id: string (nullable = true)
+ |-- order_ts: string (nullable = true)
+ |-- customer_id: string (nullable = true)
+ |-- book_id: string (nullable = true)
+ |-- quantity: string (nullable = true)
+ |-- unit_price: string (nullable = true)
+ |-- _source_file: string (nullable = true)
+ |-- _batch_id: string (nullable = true)

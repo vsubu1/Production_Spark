@@ -1,0 +1,5 @@
+The order is on its way
+Placed
+Shipped
+Delivered
+Cancelled

@@ -1,0 +1,9 @@
++---------+-------------+----------+
+|     city|         book|books_sold|
++---------+-------------+----------+
+|  Calgary|Hive Handbook|         1|
+|  Calgary|  Spark Guide|         3|
+|  Toronto| Scala Basics|         2|
+|  Toronto|  Spark Guide|         3|
+|Vancouver|  Spark Guide|         1|
++---------+-------------+----------+

@@ -1,0 +1,11 @@
+root
+ |-- city: string (nullable = false)
+ |-- population: integer (nullable = true)
+
++-------+----------+
+|   city|population|
++-------+----------+
+|Calgary|   1665000|
+|Toronto|   3025000|
+|  Banff|      NULL|
++-------+----------+

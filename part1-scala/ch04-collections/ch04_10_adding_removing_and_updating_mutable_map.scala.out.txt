@@ -1,0 +1,1 @@
+List((Hive Handbook,8), (Scala Basics,10), (Spark Guide,4))

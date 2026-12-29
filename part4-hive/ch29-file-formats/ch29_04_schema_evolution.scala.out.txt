@@ -1,0 +1,12 @@
+root
+ |-- order_id: integer (nullable = true)
+ |-- amount: double (nullable = true)
+ |-- channel: string (nullable = true)
+ |-- month: string (nullable = true)
+
++--------+------+-------+-------+
+|order_id|amount|channel|  month|
++--------+------+-------+-------+
+|    1001|  50.0|   NULL|2026-09|
+|    1101|  70.0|    web|2026-10|
++--------+------+-------+-------+

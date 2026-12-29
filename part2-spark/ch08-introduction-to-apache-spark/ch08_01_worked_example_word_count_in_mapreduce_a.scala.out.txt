@@ -1,0 +1,5 @@
+(book,1)
+(delivery,2)
+(fast,1)
+(great,3)
+(price,1)

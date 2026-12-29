@@ -1,0 +1,5 @@
+root
+ |-- contract_id: long (nullable = true)
+ |-- store_code: string (nullable = true)
+ |-- start_time: string (nullable = true)
+ |-- end_time: string (nullable = true)

@@ -1,0 +1,12 @@
+root
+ |-- id: integer (nullable = true)
+ |-- month: string (nullable = true)
+ |-- amount: integer (nullable = true)
+ |-- country: string (nullable = true)
+
++---+-----+------+-------+
+| id|month|amount|country|
++---+-----+------+-------+
+|  1|  Jan|   100|     CA|
+|  2|  Feb|   150|     CA|
++---+-----+------+-------+

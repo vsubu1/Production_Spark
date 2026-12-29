@@ -1,0 +1,22 @@
+root
+ |-- order_id: integer (nullable = false)
+ |-- customer: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- book: string (nullable = true)
+ |-- quantity: integer (nullable = false)
+ |-- amount: double (nullable = false)
+
++--------+---------+------+
+|customer|     city|amount|
++--------+---------+------+
+|   Priya|  Calgary|  50.0|
+|   Arjun|  Toronto|  70.0|
+|   Maria|Vancouver|  50.0|
++--------+---------+------+
+only showing top 3 rows
++--------+--------+-------+------------+--------+------+
+|order_id|customer|   city|        book|quantity|amount|
++--------+--------+-------+------------+--------+------+
+|    1002|   Arjun|Toronto|Scala Basics|       2|  70.0|
+|    1005|    Chen|Toronto| Spark Guide|       3| 150.0|
++--------+--------+-------+------------+--------+------+

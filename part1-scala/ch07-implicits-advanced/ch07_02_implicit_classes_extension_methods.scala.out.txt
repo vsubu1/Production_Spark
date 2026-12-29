@@ -1,0 +1,2 @@
+Spark Guide
+Learning Scala The Easy Way

@@ -1,0 +1,6 @@
+(Calgary,(90.0,AB))
+(Toronto,(220.0,ON))
+
+(Calgary,(90.0,Some(AB)))
+(Toronto,(220.0,Some(ON)))
+(Vancouver,(85.0,None))

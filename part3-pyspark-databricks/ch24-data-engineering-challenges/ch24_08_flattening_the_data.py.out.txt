@@ -1,0 +1,10 @@
++--------+----------+-----------+---------+----------+-----+---+--------------+----------+
+|order_id|order_date|customer_id|     city|     genre|price|qty|         title|line_total|
++--------+----------+-----------+---------+----------+-----+---+--------------+----------+
+|    5001|2026-08-14|         C1|  Calgary|   Fiction| 15.0|  2|   Maple Tales|      30.0|
+|    5001|2026-08-14|         C1|  Calgary|Technology| 50.0|  1|   Spark Guide|      50.0|
+|    5002|2026-08-20|         C2|  Toronto|   Fiction| 22.0|  1|Prairie Nights|      22.0|
+|    5003|2026-09-03|         C3|Vancouver|Technology| 45.0|  1| Data at Scale|      45.0|
+|    5003|2026-09-03|         C3|Vancouver|Technology| 35.0|  1|  Scala Basics|      35.0|
+|    5004|2026-09-11|         C1|  Calgary|    Travel| 18.0|  3|  Rocky Trails|      54.0|
++--------+----------+-----------+---------+----------+-----+---+--------------+----------+

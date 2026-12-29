@@ -1,0 +1,3 @@
+(Calgary,List(40.0, 50.0))
+(Toronto,List(70.0, 150.0))
+(Vancouver,List(35.0, 50.0))

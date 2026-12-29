@@ -1,0 +1,13 @@
++--------+---------+------+
+|order_id|     city|amount|
++--------+---------+------+
+|    1001|  Calgary|  50.0|
+|    1002|  Toronto|  70.0|
+|    1003|  Calgary|  40.0|
+|    1004|Vancouver|  30.0|
+|    1005|  Toronto|  80.0|
+|    1006|  Calgary|  25.0|
+|    1007|  Toronto|  60.0|
++--------+---------+------+
+Rows read in this run: 2
+Offsets after this run: {"orders":{"0":0,"1":4,"2":3}}

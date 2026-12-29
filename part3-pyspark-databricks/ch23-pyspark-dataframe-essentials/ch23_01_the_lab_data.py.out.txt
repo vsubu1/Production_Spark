@@ -1,0 +1,10 @@
++------+-----+-------------------+-------+-------+-------+--------------+
+|emp_id|name |email              |salary |dept_id|country|skills        |
++------+-----+-------------------+-------+-------+-------+--------------+
+|1     |Anita|anita@maplebooks.ca|72000.0|100    |CA     |[Scala, Spark]|
+|2     |Ravi |ravi@maplebooks.ca |61000.0|100    |CA     |[Python]      |
+|3     |Lena |NULL               |58000.0|200    |US     |[SQL, Python] |
+|4     |Omar |omar@maplebooks.ca |61000.0|200    |US     |[]            |
+|5     |Mei  |mei@maplebooks.ca  |66000.0|300    |CA     |[SQL]         |
+|6     |Jonas|jonas@maplebooks.ca|NULL   |500    |US     |[Spark]       |
++------+-----+-------------------+-------+-------+-------+--------------+

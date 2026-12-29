@@ -1,0 +1,9 @@
++------+-----+---------+--------+
+|emp_id| name|dept_name|location|
++------+-----+---------+--------+
+|     1|Anita|    Sales| Calgary|
+|     2| Ravi|    Sales| Calgary|
+|     3| Lena|Warehouse|Edmonton|
+|     4| Omar|Warehouse|Edmonton|
+|     5|  Mei|  Finance| Toronto|
++------+-----+---------+--------+

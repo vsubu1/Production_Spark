@@ -1,0 +1,28 @@
++------------+
+|        book|
++------------+
+| Spark Guide|
+|Scala Basics|
++------------+
+only showing top 2 rows
++------------+
+|        book|
++------------+
+| Spark Guide|
+|Scala Basics|
++------------+
+only showing top 2 rows
++------------+
+|        book|
++------------+
+| Spark Guide|
+|Scala Basics|
++------------+
+only showing top 2 rows
++------------+
+|        book|
++------------+
+| Spark Guide|
+|Scala Basics|
++------------+
+only showing top 2 rows

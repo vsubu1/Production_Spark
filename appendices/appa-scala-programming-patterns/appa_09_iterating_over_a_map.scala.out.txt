@@ -1,0 +1,9 @@
+(Spark Guide,5)
+(Scala Basics,2)
+(Hive Handbook,3)
+Spark Guide => 5
+Scala Basics => 2
+Hive Handbook => 3
+Spark Guide has 5 copies
+Scala Basics has 2 copies
+Hive Handbook has 3 copies

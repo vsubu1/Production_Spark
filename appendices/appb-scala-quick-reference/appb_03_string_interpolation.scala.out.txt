@@ -1,0 +1,3 @@
+Total: 45.5
+Total with tax: 47.78
+Path: C:\new\books

@@ -1,0 +1,7 @@
++--------+---------+-----------+
+|order_id|     city|       book|
++--------+---------+-----------+
+|    1001|  Calgary|Spark Guide|
+|    1003|Vancouver|Spark Guide|
+|    1007|  Calgary|Spark Guide|
++--------+---------+-----------+

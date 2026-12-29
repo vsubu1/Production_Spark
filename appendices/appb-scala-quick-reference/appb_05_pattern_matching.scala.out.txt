@@ -1,0 +1,3 @@
+out of stock
+low stock
+unknown value: N/A

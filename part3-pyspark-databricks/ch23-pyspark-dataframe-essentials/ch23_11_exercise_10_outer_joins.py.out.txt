@@ -1,0 +1,4 @@
+inner join: 5 rows
+ left join: 6 rows
+right join: 6 rows
+ full join: 7 rows

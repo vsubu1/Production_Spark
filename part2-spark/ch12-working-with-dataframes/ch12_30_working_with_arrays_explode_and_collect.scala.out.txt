@@ -1,0 +1,9 @@
++-----------+----------------------------+
+|customer_id|books                       |
++-----------+----------------------------+
+|C1         |[Hive Handbook, Spark Guide]|
+|C2         |[Scala Basics]              |
+|C3         |[Spark Guide]               |
+|C4         |[Spark Guide]               |
+|C5         |[Spark Guide]               |
++-----------+----------------------------+

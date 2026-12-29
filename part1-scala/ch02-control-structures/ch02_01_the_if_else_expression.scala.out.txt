@@ -1,0 +1,1 @@
+Order amount: 75.0, Shipping: 4.99

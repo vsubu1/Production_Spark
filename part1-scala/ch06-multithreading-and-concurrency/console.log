@@ -1,0 +1,61 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch06_01_creating_a_thread_by_extending_the_threa.scala...
+// Exiting paste mode... now interpreting.
+Processing order 1001 on worker-1001
+Processing order 1002 on worker-1002
+Processing order 1003 on worker-1003
+class OrderProcessor
+
+
+scala> Pasting file ch06_02_creating_a_thread_by_implementing_the_ru.scala...
+// Exiting paste mode... now interpreting.
+Processing order 1001 on worker-1001
+Processing order 1002 on worker-1002
+Processing order 1003 on worker-1003
+class OrderTask
+
+
+scala> Pasting file ch06_03_why_is_the_output_not_in_order.scala...
+// Exiting paste mode... now interpreting.
+Order 1001 processed
+Order 1002 processed
+Order 1003 processed
+All orders processed
+val threads: IndexedSeq[Thread] = Vector(Thread[#65,Thread-8,5,], Thread[#66,Thread-9,5,], Thread[#67,Thread-10,5,])
+
+
+scala> Pasting file ch06_04_the_thread_life_cycle.scala...
+// Exiting paste mode... now interpreting.
+NEW
+TIMED_WAITING
+TERMINATED
+val thread: Thread = Thread[#68,Thread-11,5,]
+
+
+scala> Pasting file ch06_05_futures_the_modern_way.scala...
+// Exiting paste mode... now interpreting.
+Total sales: 2230.0
+import scala.concurrent.{Await, Future}
+import scala.concurrent.ExecutionContext.Implicits.global
+import scala.concurrent.duration._
+def citySales(city: String): Double
+val calgaryFuture: scala.concurrent.Future[Double] = Future(Success(1250.0))
+val torontoFuture: scala.concurrent.Future[Double] = Future(Success(980.0))
+val totalFuture: scala.concurrent.Future[Double] = Future(Success(2230.0))
+val total: Double = 2230.0
+
+
+scala> 

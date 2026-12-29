@@ -1,0 +1,7 @@
++-----------+-----+-------------------+
+|customer_id|name |email              |
++-----------+-----+-------------------+
+|C1         |Priya|priya@example.com  |
+|C2         |Arjun|arjun.k@example.com|
+|C4         |Chen |chen@example.com   |
++-----------+-----+-------------------+

@@ -1,0 +1,41 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch15_01_worked_example_memory_regions_of_a_6_gb.scala...
+// Exiting paste mode... now interpreting.
+Reserved                300 MB    4.9% of heap
+User memory            2338 MB   38.0% of heap
+Spark memory           3506 MB   57.1% of heap
+  Storage              1753 MB   28.5% of heap
+  Execution            1753 MB   28.5% of heap
+Memory overhead         614 MB  (outside the heap)
+val heapMB: Double = 6144.0
+val reservedMB: Double = 300.0
+val memoryFraction: Double = 0.6
+val storageFraction: Double = 0.5
+val usable: Double = 5844.0
+val sparkMemory: Double = 3506.4
+val storage: Double = 1753.2
+val execution: Double = 1753.2
+val userMemory: Double = 2337.6
+val overhead: Double = 614.4000000000001
+def show(name: String, mb: Double): Unit
+
+
+scala> Pasting file ch15_02_memory_in_local_mode.scala...
+// Exiting paste mode... now interpreting.
+Max heap: 1.0 GB
+
+
+scala> 

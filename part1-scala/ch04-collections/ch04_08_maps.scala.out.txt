@@ -1,0 +1,4 @@
+50.0
+0.0
+true
+List(Hive Handbook, Scala Basics, Spark Guide)

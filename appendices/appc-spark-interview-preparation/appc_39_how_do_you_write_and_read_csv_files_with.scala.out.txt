@@ -1,0 +1,7 @@
+root
+ |-- order_id: integer (nullable = true)
+ |-- customer_id: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- title: string (nullable = true)
+ |-- qty: integer (nullable = true)
+ |-- amount: double (nullable = true)

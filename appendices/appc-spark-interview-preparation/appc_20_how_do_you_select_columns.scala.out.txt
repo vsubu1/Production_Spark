@@ -1,0 +1,7 @@
++--------+------------+
+|order_id|       title|
++--------+------------+
+|    1001| Spark Guide|
+|    1002|Scala Basics|
++--------+------------+
+only showing top 2 rows

@@ -1,0 +1,8 @@
++-----+-----+
+| name| code|
++-----+-----+
+|Anita|ANI-1|
+| Ravi|RAV-2|
+| Lena|LEN-3|
++-----+-----+
+only showing top 3 rows

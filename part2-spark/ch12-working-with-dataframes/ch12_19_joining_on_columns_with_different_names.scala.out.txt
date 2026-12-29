@@ -1,0 +1,9 @@
++--------+---------+--------+
+|order_id|     city|province|
++--------+---------+--------+
+|    1001|  Calgary|      AB|
+|    1002|  Toronto|      ON|
+|    1003|Vancouver|      BC|
+|    1004|  Calgary|      AB|
++--------+---------+--------+
+only showing top 4 rows

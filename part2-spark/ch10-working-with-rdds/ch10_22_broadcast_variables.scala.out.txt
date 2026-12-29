@@ -1,0 +1,6 @@
+(Calgary,45.0)
+(Toronto,66.5)
+(Vancouver,50.0)
+(Calgary,36.0)
+(Toronto,142.5)
+(Vancouver,35.0)

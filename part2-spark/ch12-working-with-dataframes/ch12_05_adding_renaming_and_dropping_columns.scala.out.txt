@@ -1,0 +1,3 @@
+root
+ |-- order_id: integer (nullable = false)
+ |-- order_date: date (nullable = true)

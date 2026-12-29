@@ -1,0 +1,13 @@
+root
+ |-- customer: struct (nullable = true)
+ |    |-- city: string (nullable = true)
+ |    |-- id: string (nullable = true)
+ |    |-- name: string (nullable = true)
+ |-- items: array (nullable = true)
+ |    |-- element: struct (containsNull = true)
+ |    |    |-- genre: string (nullable = true)
+ |    |    |-- price: double (nullable = true)
+ |    |    |-- qty: long (nullable = true)
+ |    |    |-- title: string (nullable = true)
+ |-- order_date: string (nullable = true)
+ |-- order_id: long (nullable = true)

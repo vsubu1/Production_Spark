@@ -1,0 +1,7 @@
+[PASS] Silver orders are not empty
+[PASS] Order IDs are unique
+[PASS] Every order has a customer name
+[PASS] Every order has a book title
+[PASS] Gold revenue matches silver revenue
+[PASS] Quarantined records are below 30%
+All data quality checks passed

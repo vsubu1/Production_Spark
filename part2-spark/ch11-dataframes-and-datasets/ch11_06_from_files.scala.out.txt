@@ -1,0 +1,7 @@
+root
+ |-- amount: double (nullable = true)
+ |-- book: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- customer: string (nullable = true)
+ |-- order_id: long (nullable = true)
+ |-- quantity: long (nullable = true)

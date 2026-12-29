@@ -1,0 +1,3 @@
+      city  total
+0  Calgary   90.0
+1  Toronto  220.0

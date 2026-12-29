@@ -1,0 +1,4 @@
+csv        26.6 MB
+json       59.3 MB
+parquet     8.1 MB
+orc         1.3 MB

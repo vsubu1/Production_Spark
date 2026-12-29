@@ -1,0 +1,6 @@
+cleanOrders.groupBy("city")
+  .pivot("book")
+  .sum("quantity")
+  .na.fill(0)
+  .orderBy("city")
+  .show()

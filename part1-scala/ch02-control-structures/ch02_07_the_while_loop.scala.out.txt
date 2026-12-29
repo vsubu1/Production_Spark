@@ -1,0 +1,1 @@
+Orders fulfilled: 3, Copies left: 1

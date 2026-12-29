@@ -1,0 +1,4 @@
+W1 -> Calgary
+W1 -> Toronto
+W2 -> Calgary
+W2 -> Toronto

@@ -1,0 +1,6 @@
+partition 0 -> order 1001
+partition 0 -> order 1002
+partition 1 -> order 1003
+partition 1 -> order 1004
+partition 2 -> order 1005
+partition 2 -> order 1006

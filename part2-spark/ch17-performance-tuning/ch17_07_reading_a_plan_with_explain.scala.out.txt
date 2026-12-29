@@ -1,0 +1,8 @@
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[city#2], functions=[sum(amount#3)])
+   +- Exchange hashpartitioning(city#2, 200), ENSURE_REQUIREMENTS, [plan_id=408]
+      +- HashAggregate(keys=[city#2], functions=[partial_sum(amount#3)])
+         +- Project [CASE WHEN ((id#0L % 10) < 8) THEN Toronto WHEN ((id#0L % 10) = 8) THEN Calgary ELSE Vancouver END AS city#2, cast(((id#0L % 50) + 10) as double) AS amount#3]
+            +- Filter (cast(((id#0L % 50) + 10) as double) > 50.0)
+               +- Range (0, 100000, step=1, splits=4)

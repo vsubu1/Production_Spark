@@ -1,0 +1,10 @@
++---------+-----+
+|dept_name| name|
++---------+-----+
+|  Finance|  Mei|
+|Marketing| NULL|
+|    Sales|Anita|
+|    Sales| Ravi|
+|Warehouse| Lena|
+|Warehouse| Omar|
++---------+-----+

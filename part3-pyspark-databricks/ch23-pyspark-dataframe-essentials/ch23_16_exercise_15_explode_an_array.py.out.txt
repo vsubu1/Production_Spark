@@ -1,0 +1,20 @@
++-----+------+
+| name| skill|
++-----+------+
+|Anita| Scala|
+|Anita| Spark|
+|Jonas| Spark|
+| Lena|Python|
+| Lena|   SQL|
+|  Mei|   SQL|
+| Ravi|Python|
++-----+------+
+
++------+-----+
+| skill|count|
++------+-----+
+|Python|    2|
+|   SQL|    2|
+| Spark|    2|
+| Scala|    1|
++------+-----+

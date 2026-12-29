@@ -1,0 +1,75 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch20_01_our_first_streaming_query.scala...
+// Exiting paste mode... now interpreting.
+import org.apache.spark.sql.functions._
+import org.apache.spark.sql.types._
+import org.apache.hadoop.fs.Path
+val streamBase: org.apache.hadoop.fs.Path = /tmp/bookstore/stream
+val inputDir: String = /tmp/bookstore/stream/orders_in
+
+
+scala> Pasting file ch20_02_our_first_streaming_query.scala...
+// Exiting paste mode... now interpreting.
+true
+val orderSchema: org.apache.spark.sql.types.StructType = StructType(StructField(order_id,IntegerType,true),StructField(city,StringType,true),StructField(amount,DoubleType,true),StructField(order_time,TimestampType,true))
+val ordersStream: org.apache.spark.sql.DataFrame = [order_id: int, city: string ... 2 more fields]
+
+
+scala> Pasting file ch20_03_our_first_streaming_query.scala...
+// Exiting paste mode... now interpreting.
+val salesByCity: org.apache.spark.sql.DataFrame = [city: string, total_sales: double]
+
+
+scala> Pasting file ch20_04_our_first_streaming_query.scala...
+// Exiting paste mode... now interpreting.
++-------+-----------+
+|   city|total_sales|
++-------+-----------+
+|Calgary|       90.0|
+|Toronto|      220.0|
++-------+-----------+
+
+import org.apache.spark.sql.streaming.Trigger
+val query: org.apache.spark.sql.streaming.StreamingQuery = org.apache.spark.sql.execution.streaming.runtime.StreamingQueryWrapper@3ce30c43
+
+
+scala> Pasting file ch20_05_output_modes.scala...
+// Exiting paste mode... now interpreting.
++--------+-------+------+
+|order_id|   city|amount|
++--------+-------+------+
+|    1001|Calgary|  50.0|
+|    1002|Toronto|  70.0|
+|    1004|Toronto| 150.0|
++--------+-------+------+
+
+val largeOrders: org.apache.spark.sql.DataFrame = [order_id: int, city: string ... 1 more field]
+
+
+scala> Pasting file ch20_06_event_time_windows_and_watermarks.scala...
+// Exiting paste mode... now interpreting.
++-------------------+-------------------+-------+-----+
+|       window_start|         window_end|   city|sales|
++-------------------+-------------------+-------+-----+
+|2026-09-26 10:00:00|2026-09-26 10:05:00|Calgary| 90.0|
+|2026-09-26 10:00:00|2026-09-26 10:05:00|Toronto| 70.0|
+|2026-09-26 10:05:00|2026-09-26 10:10:00|Toronto|150.0|
++-------------------+-------------------+-------+-----+
+
+val windowedSales: org.apache.spark.sql.DataFrame = [window_start: timestamp, window_end: timestamp ... 2 more fields]
+
+
+scala> 

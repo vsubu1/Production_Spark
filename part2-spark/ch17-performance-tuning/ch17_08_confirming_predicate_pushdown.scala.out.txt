@@ -1,0 +1,4 @@
+== Physical Plan ==
+*(1) Filter (isnotnull(amount#113) AND (amount#113 > 55.0))
++- *(1) ColumnarToRow
+   +- FileScan parquet [order_id#111L,amount#113] Batched: true, DataFilters: [isnotnull(amount#113), (amount#113 > 55.0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/bookstore/orders_tuning], PartitionFilters: [], PushedFilters: [IsNotNull(amount), GreaterThan(amount,55.0)], ReadSchema: struct<order_id:bigint,amount:double>

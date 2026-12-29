@@ -1,0 +1,10 @@
++------+-----+---------+
+|emp_id| name|dept_name|
++------+-----+---------+
+|     1|Anita|    Sales|
+|     2| Ravi|    Sales|
+|     3| Lena|Warehouse|
+|     4| Omar|Warehouse|
+|     5|  Mei|  Finance|
+|     6|Jonas|     NULL|
++------+-----+---------+

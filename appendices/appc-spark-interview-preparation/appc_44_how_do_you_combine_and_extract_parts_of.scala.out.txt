@@ -1,0 +1,9 @@
++------------+----------------------+------+
+|title       |label                 |prefix|
++------------+----------------------+------+
+|Maple Tales |Calgary | Maple Tales |MAP   |
+|Spark Guide |Calgary | Spark Guide |SPA   |
+|Maple Tales |Edmonton | Maple Tales|MAP   |
+|Scala Basics|Toronto | Scala Basics|SCA   |
+|Spark Guide |Toronto | Spark Guide |SPA   |
++------------+----------------------+------+

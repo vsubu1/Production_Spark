@@ -1,0 +1,168 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch04_01_lists.scala...
+// Exiting paste mode... now interpreting.
+45.0
+30.0
+4
+275.0
+120.0
+List(30.0, 45.0, 80.0, 120.0)
+true
+val orderAmounts: List[Double] = List(45.0, 120.0, 30.0, 80.0)
+
+
+scala> Pasting file ch04_02_lists.scala...
+// Exiting paste mode... now interpreting.
+List(45.0, 120.0, 60.0)
+List(10.0, 45.0, 120.0)
+List(45.0, 120.0)
+val orderAmounts: List[Double] = List(45.0, 120.0)
+val addedAtEnd: List[Double] = List(45.0, 120.0, 60.0)
+val addedAtStart: List[Double] = List(10.0, 45.0, 120.0)
+
+
+scala> Pasting file ch04_03_replacing_elements_in_a_list.scala...
+// Exiting paste mode... now interpreting.
+List(1, 2, 5, 4)
+List(1, 2, 5)
+List(1, 2, 5, 3, 4)
+val quantities: List[Int] = List(1, 2, 3, 4)
+
+
+scala> Pasting file ch04_04_replacing_elements_in_a_list.scala...
+// Exiting paste mode... now interpreting.
+List(1, 5, 3, 5)
+val quantities: List[Int] = List(1, 2, 3, 2)
+val replaced: List[Int] = List(1, 5, 3, 5)
+
+
+scala> Pasting file ch04_05_tuples.scala...
+// Exiting paste mode... now interpreting.
+1001
+Priya
+45.0
+val order: (Int, String, Double) = (1001,Priya,45.0)
+
+
+scala> Pasting file ch04_06_tuples.scala...
+// Exiting paste mode... now interpreting.
+Order 1001 by Priya for 45.0
+val order: (Int, String, Double) = (1001,Priya,45.0)
+val orderId: Int = 1001
+val customer: String = Priya
+val amount: Double = 45.0
+
+
+scala> Pasting file ch04_07_tuples.scala...
+// Exiting paste mode... now interpreting.
+(1001,Priya,45.0)
+(1001,Priya,54.0)
+val order: (Int, String, Double) = (1001,Priya,45.0)
+val correctedOrder: (Int, String, Double) = (1001,Priya,54.0)
+
+
+scala> Pasting file ch04_08_maps.scala...
+// Exiting paste mode... now interpreting.
+50.0
+0.0
+true
+List(Hive Handbook, Scala Basics, Spark Guide)
+val prices: scala.collection.immutable.Map[String,Double] = Map(Scala Basics -> 35.0, Spark Guide -> 50.0, Hive Handbook -> 40.0)
+
+
+scala> Pasting file ch04_09_maps.scala...
+// Exiting paste mode... now interpreting.
+Scala Basics costs $35.0
+Spark Guide costs $50.0
+val prices: scala.collection.immutable.Map[String,Double] = Map(Scala Basics -> 35.0, Spark Guide -> 50.0)
+
+
+scala> Pasting file ch04_10_adding_removing_and_updating_mutable_map.scala...
+// Exiting paste mode... now interpreting.
+List((Hive Handbook,8), (Scala Basics,10), (Spark Guide,4))
+import scala.collection.mutable
+val stock: scala.collection.mutable.Map[String,Int] = HashMap(Spark Guide -> 4, Scala Basics -> 10, Hive Handbook -> 8)
+// mutated stock
+// mutated stock
+// mutated stock
+// mutated stock
+
+
+scala> Pasting file ch04_11_worked_example_comparing_two_maps.scala...
+// Exiting paste mode... now interpreting.
+Hive Handbook: 6 copies in total
+Spark Guide: 12 copies in total
+val calgaryStock: scala.collection.immutable.Map[String,Int] = Map(Scala Basics -> 10, Spark Guide -> 5, Hive Handbook -> 2)
+val torontoStock: scala.collection.immutable.Map[String,Int] = Map(Spark Guide -> 7, Hive Handbook -> 4, Kafka Primer -> 9)
+val commonBooks: scala.collection.immutable.Set[String] = Set(Spark Guide, Hive Handbook)
+
+
+scala> Pasting file ch04_12_sets.scala...
+// Exiting paste mode... now interpreting.
+3
+true
+val orderCities: List[String] = List(Calgary, Toronto, Calgary, Vancouver, Toronto)
+val uniqueCities: scala.collection.immutable.Set[String] = Set(Calgary, Toronto, Vancouver)
+
+
+scala> Pasting file ch04_13_creating_a_mutable_set.scala...
+// Exiting paste mode... now interpreting.
+TreeSet(Arjun, Maria, Priya)
+import scala.collection.mutable
+val customers: scala.collection.mutable.SortedSet[String] = TreeSet(Arjun, Maria, Priya)
+// mutated customers
+// mutated customers
+// mutated customers
+// mutated customers
+
+
+scala> Pasting file ch04_14_stack.scala...
+// Exiting paste mode... now interpreting.
+Current page: Spark Guide
+After clicking Back: Programming Books
+Pages in history: 2
+import scala.collection.mutable
+val visitedPages: scala.collection.mutable.Stack[String] = Stack(Programming Books, Home)
+
+
+scala> Pasting file ch04_15_queue.scala...
+// Exiting paste mode... now interpreting.
+Pending orders: Queue(1001, 1002, 1003, 1004)
+Processing order 1001
+Pending orders: Queue(1002, 1003, 1004)
+import scala.collection.mutable
+val pendingOrders: scala.collection.mutable.Queue[Int] = Queue(1002, 1003, 1004)
+// mutated pendingOrders
+val nextOrder: Int = 1001
+
+
+scala> Pasting file ch04_16_worked_example_searching_for_a_pattern_i.scala...
+// Exiting paste mode... now interpreting.
+Pattern exists: true
+First occurrence at index: 6
+Last occurrence at index: 52
+Total occurrences: 2
+All positions: List(6, 52)
+val logLine: String = 10:01 ERROR payment failed; 10:02 INFO retry; 10:03 ERROR timeout
+val pattern: String = ERROR
+val exists: Boolean = true
+val firstIndex: Int = 6
+val lastIndex: Int = 52
+val totalCount: Int = 2
+val allPositions: List[Int] = List(6, 52)
+
+
+scala> 

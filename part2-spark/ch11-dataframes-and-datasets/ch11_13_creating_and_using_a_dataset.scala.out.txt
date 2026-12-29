@@ -1,0 +1,3 @@
+Order 1001 pays the standard shipping charge
+Order 1002 pays the standard shipping charge
+Order 1005 by Chen qualifies for free shipping

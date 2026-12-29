@@ -1,0 +1,8 @@
++------------+------------+------+----------+-----------------+
+|book        |lower       |length|first_five|label            |
++------------+------------+------+----------+-----------------+
+|Spark Guide |spark guide |11    |Spark     |C1 - Spark Guide |
+|Scala Basics|scala basics|12    |Scala     |C2 - Scala Basics|
+|Spark Guide |spark guide |11    |Spark     |C3 - Spark Guide |
++------------+------------+------+----------+-----------------+
+only showing top 3 rows

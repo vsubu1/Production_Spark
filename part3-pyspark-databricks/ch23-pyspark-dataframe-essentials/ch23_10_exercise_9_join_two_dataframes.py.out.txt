@@ -1,0 +1,21 @@
++-----+---------+--------+
+| name|dept_name|location|
++-----+---------+--------+
+|Anita|    Sales| Calgary|
+| Lena|Warehouse|Edmonton|
+|  Mei|  Finance| Toronto|
+| Omar|Warehouse|Edmonton|
+| Ravi|    Sales| Calgary|
++-----+---------+--------+
+
++-----+-------+
+| name|dept_id|
++-----+-------+
+|Jonas|    500|
++-----+-------+
+
++-------+---------+---------+
+|dept_id|dept_name| location|
++-------+---------+---------+
+|    400|Marketing|Vancouver|
++-------+---------+---------+

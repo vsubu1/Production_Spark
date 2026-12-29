@@ -1,0 +1,4 @@
+hgfedcba
+hgfedcba
+List(lmnj, efgh, abcd)
+List(dcba, hgfe, jnml)

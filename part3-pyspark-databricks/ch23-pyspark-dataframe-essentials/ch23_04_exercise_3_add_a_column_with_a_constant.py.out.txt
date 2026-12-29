@@ -1,0 +1,8 @@
++-----+-----------+
+| name|    company|
++-----+-----------+
+|Anita|Maple Books|
+| Ravi|Maple Books|
+| Lena|Maple Books|
++-----+-----------+
+only showing top 3 rows

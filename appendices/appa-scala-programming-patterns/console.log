@@ -1,0 +1,156 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.12.1)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file appa_01_simple_recursion.scala...
+// Exiting paste mode... now interpreting.
+object Factorial
+
+scala> 120
+2432902008176640000
+
+
+scala> Pasting file appa_02_tail_recursion.scala...
+// Exiting paste mode... now interpreting.
+import scala.annotation.tailrec
+object TailRecursion
+
+scala> 120
+15
+500000500000
+120
+15
+
+
+scala> Pasting file appa_03_palindrome_checking.scala...
+// Exiting paste mode... now interpreting.
+object Palindrome
+
+scala> true
+false
+true
+
+
+scala> Pasting file appa_04_array_rotation.scala...
+// Exiting paste mode... now interpreting.
+object RotateArray
+
+scala> 6,7,8,1,2,3,4,5
+6,7,8,1,2,3,4,5
+
+
+scala> Pasting file appa_05_reversing_strings_and_lists.scala...
+// Exiting paste mode... now interpreting.
+object Reverse
+
+scala> hgfedcba
+hgfedcba
+List(lmnj, efgh, abcd)
+List(dcba, hgfe, jnml)
+
+
+scala> Pasting file appa_06_counting_occurrences.scala...
+// Exiting paste mode... now interpreting.
+object CountElements
+
+scala> List((a,4), (b,2), (c,1), (d,1))
+List((1,1), (2,1), (3,2), (4,2), (5,3), (6,2), (7,1), (8,1), (9,1))
+List((1,1), (2,2), (3,6), (4,8), (5,15), (6,12), (7,7), (8,8), (9,9))
+
+
+scala> Pasting file appa_07_summing_with_reduce_and_fold.scala...
+// Exiting paste mode... now interpreting.
+object SumList
+
+scala> 68
+68
+68
+68
+9
+0
+
+
+scala> Pasting file appa_08_transforming_every_element.scala...
+// Exiting paste mode... now interpreting.
+object Multiply
+
+scala> List(2, 4, 6, 8, 10, 12, 14, 16, 18, 20)
+List(2, 4, 6, 8, 10, 12, 14, 16, 18, 20)
+55
+3628800
+
+
+scala> Pasting file appa_09_iterating_over_a_map.scala...
+// Exiting paste mode... now interpreting.
+object PrintMap
+
+scala> (Spark Guide,5)
+(Scala Basics,2)
+(Hive Handbook,3)
+Spark Guide => 5
+Scala Basics => 2
+Hive Handbook => 3
+Spark Guide has 5 copies
+Scala Basics has 2 copies
+Hive Handbook has 3 copies
+
+
+scala> Pasting file appa_10_finding_the_largest_element.scala...
+// Exiting paste mode... now interpreting.
+object FindLargest
+
+scala> 9
+9
+
+
+scala> Pasting file appa_11_later_elements_greater_than_the_current.scala...
+// Exiting paste mode... now interpreting.
+object GreaterAfter
+
+scala> 1: 7 -> 2,6,2,8,4,9,5
+2: 5 -> 6,8,4,9,5
+6: 2 -> 8,9
+2: 4 -> 8,4,9,5
+8: 1 -> 9
+4: 2 -> 9,5
+9: 0 -> 
+5: 0 -> 
+
+
+scala> Pasting file appa_12_the_nth_element_from_the_end.scala...
+// Exiting paste mode... now interpreting.
+object NthFromEnd
+
+scala> 8
+8
+
+
+scala> Pasting file appa_13_exercise_counting_items_across_orders_wi.scala...
+// Exiting paste mode... now interpreting.
+
+[Stage 0:>                                                          (0 + 3) / 3]
+
+                                                                                
++------+-----+
+|  item|count|
++------+-----+
+|coffee|    3|
+|muffin|    2|
+|   tea|    1|
++------+-----+
+
+import org.apache.spark.sql.functions._
+val bills: org.apache.spark.sql.DataFrame = [bill_id: int, items: array<string>]
+
+
+scala> 

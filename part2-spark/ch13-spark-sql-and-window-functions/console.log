@@ -1,0 +1,211 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch13_01_running_sql_queries_on_dataframes.scala...
+// Exiting paste mode... now interpreting.
++---------+------+-----------+
+|     city|orders|total_sales|
++---------+------+-----------+
+|  Toronto|     2|      220.0|
+|  Calgary|     2|       90.0|
+|Vancouver|     2|       85.0|
++---------+------+-----------+
+
+val orders: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 5 more fields]
+
+
+scala> Pasting file ch13_02_running_sql_queries_on_dataframes.scala...
+// Exiting paste mode... now interpreting.
++-------+-----+
+|   city|total|
++-------+-----+
+|Toronto|220.0|
++-------+-----+
+
+val bigCities: org.apache.spark.sql.Dataset[org.apache.spark.sql.Row] = [city: string, total: double]
+
+
+scala> Pasting file ch13_03_what_are_window_functions.scala...
+// Exiting paste mode... now interpreting.
+val salesDF: org.apache.spark.sql.DataFrame = [region: string, rep: string ... 1 more field]
+
+
+scala> Pasting file ch13_04_what_are_window_functions.scala...
+// Exiting paste mode... now interpreting.
+import org.apache.spark.sql.expressions.Window
+import org.apache.spark.sql.functions._
+val byRegion: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@31084a85
+
+
+scala> Pasting file ch13_05_ranking_functions.scala...
+// Exiting paste mode... now interpreting.
++------+----+------+----------+----+----------+
+|region| rep|amount|row_number|rank|dense_rank|
++------+----+------+----------+----+----------+
+|  West| Amy|   400|         1|   1|         1|
+|  West| Ben|   250|         2|   2|         2|
+|  West|Cara|   250|         3|   2|         2|
+|  East| Dan|   500|         1|   1|         1|
+|  East|Elle|   500|         2|   1|         1|
+|  East|Finn|   300|         3|   3|         2|
++------+----+------+----------+----+----------+
+
+
+
+scala> Pasting file ch13_06_worked_example_finding_the_nth_highest_v.scala...
+// Exiting paste mode... now interpreting.
++------+----+------+
+|region| rep|amount|
++------+----+------+
+|  East|Finn|   300|
+|  West| Ben|   250|
+|  West|Cara|   250|
++------+----+------+
+
+
+
+scala> Pasting file ch13_07_worked_example_keeping_the_latest_row_fo.scala...
+// Exiting paste mode... now interpreting.
++-----------+-------------------+----------+
+|customer_id|address            |updated_on|
++-----------+-------------------+----------+
+|C1         |3 River Rd, Canmore|2026-09-20|
+|C2         |5 King St, Toronto |2026-03-15|
++-----------+-------------------+----------+
+
+val addressUpdates: org.apache.spark.sql.DataFrame = [customer_id: string, address: string ... 1 more field]
+val latestFirst: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@6a4dfee2
+
+
+scala> Pasting file ch13_08_worked_example_identifying_duplicate_row.scala...
+// Exiting paste mode... now interpreting.
+
+
+scala> Pasting file ch13_09_worked_example_identifying_duplicate_row.scala...
+// Exiting paste mode... now interpreting.
++---+----+------+
+| id|name|course|
++---+----+------+
+|  2|Ravi|Python|
++---+----+------+
+
+
+
+scala> Pasting file ch13_10_worked_example_identifying_duplicate_row.scala...
+// Exiting paste mode... now interpreting.
++---+----+------+---------------+
+| id|name|course|duplicate_count|
++---+----+------+---------------+
+|  2|Ravi|  Java|              2|
+|  2|Ravi|Python|              2|
++---+----+------+---------------+
+
+
+
+scala> Pasting file ch13_11_distribution_functions.scala...
+// Exiting paste mode... now interpreting.
++------+----+------+------------+---------+
+|region| rep|amount|percent_rank|cume_dist|
++------+----+------+------------+---------+
+|  West| Amy|   400|         0.0|     0.33|
+|  West| Ben|   250|         0.5|      1.0|
+|  West|Cara|   250|         0.5|      1.0|
+|  East| Dan|   500|         0.0|     0.67|
+|  East|Elle|   500|         0.0|     0.67|
+|  East|Finn|   300|         1.0|      1.0|
++------+----+------+------------+---------+
+
+
+
+scala> Pasting file ch13_12_lag_and_lead.scala...
+// Exiting paste mode... now interpreting.
++-------+------+----------+------+----------+
+|  month| sales|prev_sales|change|next_sales|
++-------+------+----------+------+----------+
+|2026-06|1200.0|      NULL|  NULL|    1500.0|
+|2026-07|1500.0|    1200.0| 300.0|    1350.0|
+|2026-08|1350.0|    1500.0|-150.0|    1800.0|
+|2026-09|1800.0|    1350.0| 450.0|      NULL|
++-------+------+----------+------+----------+
+
+val monthly: org.apache.spark.sql.DataFrame = [month: string, sales: double]
+val byMonth: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@6a4e5a80
+
+
+scala> Pasting file ch13_13_ntile.scala...
+// Exiting paste mode... now interpreting.
++------+----+------+----+
+|region| rep|amount|half|
++------+----+------+----+
+|  West| Ben|   250|   1|
+|  West|Cara|   250|   1|
+|  West| Amy|   400|   2|
+|  East|Finn|   300|   1|
+|  East| Dan|   500|   1|
+|  East|Elle|   500|   2|
++------+----+------+----+
+
+val byAmountAsc: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@712ec797
+
+
+scala> Pasting file ch13_14_first_value_last_value_and_nth_value.scala...
+// Exiting paste mode... now interpreting.
++------+----+------+------+-------+-------------+
+|region| rep|amount|lowest|highest|second_lowest|
++------+----+------+------+-------+-------------+
+|  West| Ben|   250|   250|    400|          250|
+|  West|Cara|   250|   250|    400|          250|
+|  West| Amy|   400|   250|    400|          250|
+|  East|Finn|   300|   300|    500|          500|
+|  East| Dan|   500|   300|    500|          500|
+|  East|Elle|   500|   300|    500|          500|
++------+----+------+------+-------+-------------+
+
+val wholeRegion: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@52bd77f2
+
+
+scala> Pasting file ch13_15_aggregate_functions_over_a_window.scala...
+// Exiting paste mode... now interpreting.
++------+----+------+------------+---------+----------+
+|region| rep|amount|region_total|share_pct|region_avg|
++------+----+------+------------+---------+----------+
+|  West| Amy|   400|         900|     44.4|     300.0|
+|  West| Ben|   250|         900|     27.8|     300.0|
+|  West|Cara|   250|         900|     27.8|     300.0|
+|  East| Dan|   500|        1300|     38.5|    433.33|
+|  East|Elle|   500|        1300|     38.5|    433.33|
+|  East|Finn|   300|        1300|     23.1|    433.33|
++------+----+------+------------+---------+----------+
+
+val wholePartition: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@52ee8887
+
+
+scala> Pasting file ch13_16_aggregate_functions_over_a_window.scala...
+// Exiting paste mode... now interpreting.
++----------+-----+-------------+-------------+
+|       day|sales|running_total|moving_avg_3d|
++----------+-----+-------------+-------------+
+|2026-09-01|120.0|        120.0|        120.0|
+|2026-09-02| 50.0|        170.0|         85.0|
+|2026-09-03|190.0|        360.0|        120.0|
+|2026-09-04| 35.0|        395.0|        91.67|
+|2026-09-05|100.0|        495.0|       108.33|
++----------+-----+-------------+-------------+
+
+val daily: org.apache.spark.sql.DataFrame = [day: string, sales: double]
+val runningFrame: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@39dd3b25
+val movingFrame: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@72a0e33f
+
+
+scala> 

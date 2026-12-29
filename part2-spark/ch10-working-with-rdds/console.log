@@ -1,0 +1,197 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch10_01_creating_rdds.scala...
+// Exiting paste mode... now interpreting.
+2
+275.0
+val amounts: org.apache.spark.rdd.RDD[Double] = ParallelCollectionRDD[0] at parallelize at ch10_01_creating_rdds.scala:1
+
+
+scala> Pasting file ch10_02_creating_rdds.scala...
+// Exiting paste mode... now interpreting.
+6
+val orderLines: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[1] at parallelize at ch10_02_creating_rdds.scala:1
+
+
+scala> Pasting file ch10_03_map.scala...
+// Exiting paste mode... now interpreting.
+(Priya,50.0)
+(Arjun,70.0)
+(Maria,50.0)
+val customerAmounts: org.apache.spark.rdd.RDD[(String, Double)] = MapPartitionsRDD[2] at map at ch10_03_map.scala:1
+
+
+scala> Pasting file ch10_04_flatmap.scala...
+// Exiting paste mode... now interpreting.
+List(1, 10), List(2, 20), List(3, 30)
+1, 10, 2, 20, 3, 30
+val nums: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[3] at parallelize at ch10_04_flatmap.scala:1
+
+
+scala> Pasting file ch10_05_filter.scala...
+// Exiting paste mode... now interpreting.
+1001,Priya,Calgary,Spark Guide,1,50.0
+1004,Priya,Calgary,Hive Handbook,1,40.0
+val calgaryOrders: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[6] at filter at ch10_05_filter.scala:1
+
+
+scala> Pasting file ch10_06_mappartitions_and_mappartitionswithindex.scala...
+// Exiting paste mode... now interpreting.
+partition 0 -> order 1001
+partition 0 -> order 1002
+partition 1 -> order 1003
+partition 1 -> order 1004
+partition 2 -> order 1005
+partition 2 -> order 1006
+val tagged: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[7] at mapPartitionsWithIndex at ch10_06_mappartitions_and_mappartitionswithindex.scala:1
+
+
+scala> Pasting file ch10_07_sample.scala...
+// Exiting paste mode... now interpreting.
+13, 31, 73, 75, 80, 90
+val numbers: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[8] at parallelize at ch10_07_sample.scala:1
+
+
+scala> Pasting file ch10_08_union_intersection_and_distinct.scala...
+// Exiting paste mode... now interpreting.
+Arjun, Chen, Maria, Maria, Priya, Priya, Priya
+Maria, Priya
+Arjun, Maria, Priya
+val september: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[10] at parallelize at ch10_08_union_intersection_and_distinct.scala:1
+val october: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[11] at parallelize at ch10_08_union_intersection_and_distinct.scala:2
+
+
+scala> Pasting file ch10_09_pair_rdd_transformations.scala...
+// Exiting paste mode... now interpreting.
+val cityAmounts: org.apache.spark.rdd.RDD[(String, Double)] = MapPartitionsRDD[22] at map at ch10_09_pair_rdd_transformations.scala:1
+
+
+scala> Pasting file ch10_10_reducebykey.scala...
+// Exiting paste mode... now interpreting.
+(Calgary,90.0)
+(Toronto,220.0)
+(Vancouver,85.0)
+val salesByCity: org.apache.spark.rdd.RDD[(String, Double)] = ShuffledRDD[23] at reduceByKey at ch10_10_reducebykey.scala:1
+
+
+scala> Pasting file ch10_11_groupbykey.scala...
+// Exiting paste mode... now interpreting.
+(Calgary,List(40.0, 50.0))
+(Toronto,List(70.0, 150.0))
+(Vancouver,List(35.0, 50.0))
+val amountsByCity: org.apache.spark.rdd.RDD[(String, Iterable[Double])] = ShuffledRDD[24] at groupByKey at ch10_11_groupbykey.scala:1
+
+
+scala> Pasting file ch10_12_why_reducebykey_is_better_than_groupbyke.scala...
+// Exiting paste mode... now interpreting.
+(Calgary,90.0), (Toronto,220.0), (Vancouver,85.0)
+(Calgary,90.0), (Toronto,220.0), (Vancouver,85.0)
+val withGroup: org.apache.spark.rdd.RDD[(String, Double)] = MapPartitionsRDD[27] at mapValues at ch10_12_why_reducebykey_is_better_than_groupbyke.scala:1
+val withReduce: org.apache.spark.rdd.RDD[(String, Double)] = ShuffledRDD[28] at reduceByKey at ch10_12_why_reducebykey_is_better_than_groupbyke.scala:2
+
+
+scala> Pasting file ch10_13_aggregatebykey.scala...
+// Exiting paste mode... now interpreting.
+(Calgary,45.0)
+(Toronto,110.0)
+(Vancouver,42.5)
+val totalsAndCounts: org.apache.spark.rdd.RDD[(String, (Double, Int))] = ShuffledRDD[29] at aggregateByKey at ch10_13_aggregatebykey.scala:1
+val averageByCity: org.apache.spark.rdd.RDD[(String, Double)] = MapPartitionsRDD[30] at mapValues at ch10_13_aggregatebykey.scala:6
+
+
+scala> Pasting file ch10_14_sortbykey.scala...
+// Exiting paste mode... now interpreting.
+(Vancouver,85.0)
+(Toronto,220.0)
+(Calgary,90.0)
+
+
+scala> Pasting file ch10_15_join_leftouterjoin_and_rightouterjoin.scala...
+// Exiting paste mode... now interpreting.
+(Calgary,(90.0,AB))
+(Toronto,(220.0,ON))
+
+(Calgary,(90.0,Some(AB)))
+(Toronto,(220.0,Some(ON)))
+(Vancouver,(85.0,None))
+val provinces: org.apache.spark.rdd.RDD[(String, String)] = ParallelCollectionRDD[34] at parallelize at ch10_15_join_leftouterjoin_and_rightouterjoin.scala:1
+
+
+scala> Pasting file ch10_16_count_collect_take_and_first.scala...
+// Exiting paste mode... now interpreting.
+6
+50.0, 70.0, 50.0, 40.0, 150.0, 35.0
+50.0, 70.0
+50.0
+val amounts: org.apache.spark.rdd.RDD[Double] = ParallelCollectionRDD[41] at parallelize at ch10_16_count_collect_take_and_first.scala:1
+
+
+scala> Pasting file ch10_17_top_and_takeordered.scala...
+// Exiting paste mode... now interpreting.
+150.0, 70.0
+35.0, 40.0
+
+
+scala> Pasting file ch10_18_countbyvalue.scala...
+// Exiting paste mode... now interpreting.
+(Hive Handbook,1)
+(Scala Basics,2)
+(Spark Guide,3)
+val books: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[44] at map at ch10_18_countbyvalue.scala:1
+
+
+scala> Pasting file ch10_19_reduce.scala...
+// Exiting paste mode... now interpreting.
+395.0
+150.0
+
+
+scala> Pasting file ch10_20_fold.scala...
+// Exiting paste mode... now interpreting.
+240
+260
+val marks: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[48] at parallelize at ch10_20_fold.scala:1
+
+
+scala> Pasting file ch10_21_aggregate.scala...
+// Exiting paste mode... now interpreting.
+Average order amount: 65.83
+val total: Double = 395.0
+val count: Int = 6
+
+
+scala> Pasting file ch10_22_broadcast_variables.scala...
+// Exiting paste mode... now interpreting.
+(Calgary,45.0)
+(Toronto,66.5)
+(Vancouver,50.0)
+(Calgary,36.0)
+(Toronto,142.5)
+(Vancouver,35.0)
+val discountRates: scala.collection.immutable.Map[String,Double] = Map(Calgary -> 0.1, Toronto -> 0.05)
+val discountsBC: org.apache.spark.broadcast.Broadcast[scala.collection.immutable.Map[String,Double]] = Broadcast(45)
+val discounted: org.apache.spark.rdd.RDD[(String, Double)] = MapPartitionsRDD[49] at map at ch10_22_broadcast_variables.scala:4
+
+
+scala> Pasting file ch10_23_accumulators.scala...
+// Exiting paste mode... now interpreting.
+Total of valid orders: 100.0
+Invalid orders: 2
+val invalidCount: org.apache.spark.util.LongAccumulator = LongAccumulator(id: 1702, name: Some(Invalid orders), value: 2)
+val rawLines: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[50] at parallelize at ch10_23_accumulators.scala:3
+val validAmounts: org.apache.spark.rdd.RDD[Double] = MapPartitionsRDD[51] at flatMap at ch10_23_accumulators.scala:10
+
+
+scala> 

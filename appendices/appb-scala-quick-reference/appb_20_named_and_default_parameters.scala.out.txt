@@ -1,0 +1,2 @@
+Remind Priya in 7 days by email
+Remind Arjun in 7 days by SMS

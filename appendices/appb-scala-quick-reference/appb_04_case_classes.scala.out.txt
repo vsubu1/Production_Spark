@@ -1,0 +1,2 @@
+true
+Book(Scala Basics,35.0)

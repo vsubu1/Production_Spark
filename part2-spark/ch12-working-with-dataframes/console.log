@@ -1,0 +1,458 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch12_01_sample_data.scala...
+// Exiting paste mode... now interpreting.
++--------+-----------+---------+-------------+--------+------+----------+
+|order_id|customer_id|     city|         book|quantity|amount|order_date|
++--------+-----------+---------+-------------+--------+------+----------+
+|    1001|         C1|  Calgary|  Spark Guide|       1|  50.0|2026-09-01|
+|    1002|         C2|  Toronto| Scala Basics|       2|  70.0|2026-09-01|
+|    1003|         C3|Vancouver|  Spark Guide|       1|  50.0|2026-09-02|
+|    1004|         C1|  Calgary|Hive Handbook|       1|  40.0|2026-09-03|
+|    1005|         C4|  Toronto|  Spark Guide|       3| 150.0|2026-09-03|
+|    1006|         C3|     NULL| Scala Basics|       1|  35.0|2026-09-04|
+|    1007|         C5|  Calgary|  Spark Guide|       2|  NULL|2026-09-05|
+|    1005|         C4|  Toronto|  Spark Guide|       3| 150.0|2026-09-03|
++--------+-----------+---------+-------------+--------+------+----------+
+
+val orders: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 5 more fields]
+val customers: org.apache.spark.sql.DataFrame = [customer_id: string, name: string ... 1 more field]
+
+
+scala> Pasting file ch12_02_referring_to_columns.scala...
+// Exiting paste mode... now interpreting.
++------------+
+|        book|
++------------+
+| Spark Guide|
+|Scala Basics|
++------------+
+only showing top 2 rows
++------------+
+|        book|
++------------+
+| Spark Guide|
+|Scala Basics|
++------------+
+only showing top 2 rows
++------------+
+|        book|
++------------+
+| Spark Guide|
+|Scala Basics|
++------------+
+only showing top 2 rows
++------------+
+|        book|
++------------+
+| Spark Guide|
+|Scala Basics|
++------------+
+only showing top 2 rows
+import org.apache.spark.sql.functions._
+
+
+scala> Pasting file ch12_03_adding_renaming_and_dropping_columns.scala...
+// Exiting paste mode... now interpreting.
++--------+------+---------------+--------+
+|order_id|amount|amount_with_gst|currency|
++--------+------+---------------+--------+
+|    1001|  50.0|           52.5|     CAD|
+|    1002|  70.0|           73.5|     CAD|
+|    1003|  50.0|           52.5|     CAD|
++--------+------+---------------+--------+
+only showing top 3 rows
+val withTax: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 7 more fields]
+
+
+scala> Pasting file ch12_04_adding_renaming_and_dropping_columns.scala...
+// Exiting paste mode... now interpreting.
+order_id, customer_id, city, title, amount
+val renamed: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 3 more fields]
+
+
+scala> Pasting file ch12_05_adding_renaming_and_dropping_columns.scala...
+// Exiting paste mode... now interpreting.
+root
+ |-- order_id: integer (nullable = false)
+ |-- order_date: date (nullable = true)
+
+val typed: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 5 more fields]
+
+
+scala> Pasting file ch12_06_adding_renaming_and_dropping_columns.scala...
+// Exiting paste mode... now interpreting.
++--------+------------+---------------+
+|order_id|  book_upper|double_quantity|
++--------+------------+---------------+
+|    1001| SPARK GUIDE|              2|
+|    1002|SCALA BASICS|              4|
+|    1003| SPARK GUIDE|              2|
++--------+------------+---------------+
+only showing top 3 rows
+
+
+scala> Pasting file ch12_07_conditional_columns_with_when_and_otherw.scala...
+// Exiting paste mode... now interpreting.
++--------+------+-------+
+|order_id|amount|   size|
++--------+------+-------+
+|    1001|  50.0| Medium|
+|    1002|  70.0| Medium|
+|    1003|  50.0| Medium|
+|    1004|  40.0|  Small|
+|    1005| 150.0|  Large|
+|    1006|  35.0|  Small|
+|    1007|  NULL|Unknown|
+|    1005| 150.0|  Large|
++--------+------+-------+
+
+val categorized: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 6 more fields]
+
+
+scala> Pasting file ch12_08_string_and_date_functions.scala...
+// Exiting paste mode... now interpreting.
++------------+------------+------+----------+-----------------+
+|book        |lower       |length|first_five|label            |
++------------+------------+------+----------+-----------------+
+|Spark Guide |spark guide |11    |Spark     |C1 - Spark Guide |
+|Scala Basics|scala basics|12    |Scala     |C2 - Scala Basics|
+|Spark Guide |spark guide |11    |Spark     |C3 - Spark Guide |
++------------+------------+------+----------+-----------------+
+only showing top 3 rows
+
+
+scala> Pasting file ch12_09_string_and_date_functions.scala...
+// Exiting paste mode... now interpreting.
++--------+----------+--------+---------+
+|order_id|order_date|days_ago|  weekday|
++--------+----------+--------+---------+
+|    1001|2026-09-01|      29|  Tuesday|
+|    1002|2026-09-01|      29|  Tuesday|
+|    1003|2026-09-02|      28|Wednesday|
++--------+----------+--------+---------+
+only showing top 3 rows
+
+
+scala> Pasting file ch12_10_filtering_and_sorting.scala...
+// Exiting paste mode... now interpreting.
++--------+-------+------+
+|order_id|   city|amount|
++--------+-------+------+
+|    1005|Toronto| 150.0|
+|    1005|Toronto| 150.0|
+|    1002|Toronto|  70.0|
+|    1006|   NULL|  35.0|
++--------+-------+------+
+
+
+
+scala> Pasting file ch12_11_filtering_and_sorting.scala...
+// Exiting paste mode... now interpreting.
++--------+---------+-----------+
+|order_id|     city|       book|
++--------+---------+-----------+
+|    1001|  Calgary|Spark Guide|
+|    1003|Vancouver|Spark Guide|
+|    1007|  Calgary|Spark Guide|
++--------+---------+-----------+
+
+
+
+scala> Pasting file ch12_12_handling_null_values.scala...
+// Exiting paste mode... now interpreting.
++--------+-------+------+
+|order_id|   city|amount|
++--------+-------+------+
+|    1006|   NULL|  35.0|
+|    1007|Calgary|  NULL|
++--------+-------+------+
+
+
+
+scala> Pasting file ch12_13_handling_null_values.scala...
+// Exiting paste mode... now interpreting.
++--------+---------+------+
+|order_id|     city|amount|
++--------+---------+------+
+|    1001|  Calgary|  50.0|
+|    1002|  Toronto|  70.0|
+|    1003|Vancouver|  50.0|
+|    1004|  Calgary|  40.0|
+|    1005|  Toronto| 150.0|
+|    1006|  Unknown|  35.0|
+|    1007|  Calgary|   0.0|
+|    1005|  Toronto| 150.0|
++--------+---------+------+
+
+
+
+scala> Pasting file ch12_14_handling_null_values.scala...
+// Exiting paste mode... now interpreting.
+6
+
+
+scala> Pasting file ch12_15_handling_null_values.scala...
+// Exiting paste mode... now interpreting.
++--------+-------------+
+|order_id|amount_filled|
++--------+-------------+
+|    1007|         50.0|
++--------+-------------+
+
+
+
+scala> Pasting file ch12_16_joining_dataframes.scala...
+// Exiting paste mode... now interpreting.
++--------+-----------+-----+------+------+
+|order_id|customer_id| name|  tier|amount|
++--------+-----------+-----+------+------+
+|    1001|         C1|Priya|  Gold|  50.0|
+|    1002|         C2|Arjun|Silver|  70.0|
+|    1003|         C3|Maria|  Gold|  50.0|
+|    1004|         C1|Priya|  Gold|  40.0|
+|    1005|         C4| Chen|Bronze| 150.0|
+|    1005|         C4| Chen|Bronze| 150.0|
+|    1006|         C3|Maria|  Gold|  35.0|
++--------+-----------+-----+------+------+
+
+val orderDetails: org.apache.spark.sql.DataFrame = [customer_id: string, order_id: int ... 7 more fields]
+
+
+scala> Pasting file ch12_17_join_types.scala...
+// Exiting paste mode... now interpreting.
++-----------+--------+-----+
+|customer_id|order_id| name|
++-----------+--------+-----+
+|         C1|    1001|Priya|
+|         C2|    1002|Arjun|
+|         C3|    1003|Maria|
+|         C1|    1004|Priya|
+|         C4|    1005| Chen|
+|         C3|    1006|Maria|
+|         C5|    1007| NULL|
++-----------+--------+-----+
+
++-----------+--------+-----+
+|customer_id|order_id| name|
++-----------+--------+-----+
+|         C1|    1001|Priya|
+|         C1|    1004|Priya|
+|         C2|    1002|Arjun|
+|         C3|    1003|Maria|
+|         C3|    1006|Maria|
+|         C4|    1005| Chen|
+|         C5|    1007| NULL|
+|         C6|    NULL| Omar|
++-----------+--------+-----+
+
+val o: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string]
+val c: org.apache.spark.sql.DataFrame = [customer_id: string, name: string]
+
+
+scala> Pasting file ch12_18_join_types.scala...
+// Exiting paste mode... now interpreting.
++-----------+-----+------+
+|customer_id| name|  tier|
++-----------+-----+------+
+|         C1|Priya|  Gold|
+|         C2|Arjun|Silver|
+|         C3|Maria|  Gold|
+|         C4| Chen|Bronze|
++-----------+-----+------+
+
++-----------+----+------+
+|customer_id|name|  tier|
++-----------+----+------+
+|         C6|Omar|Silver|
++-----------+----+------+
+
+
+
+scala> Pasting file ch12_19_joining_on_columns_with_different_names.scala...
+// Exiting paste mode... now interpreting.
++--------+---------+--------+
+|order_id|     city|province|
++--------+---------+--------+
+|    1001|  Calgary|      AB|
+|    1002|  Toronto|      ON|
+|    1003|Vancouver|      BC|
+|    1004|  Calgary|      AB|
++--------+---------+--------+
+only showing top 4 rows
+val provinces: org.apache.spark.sql.DataFrame = [city_name: string, province: string]
+
+
+scala> Pasting file ch12_20_broadcast_joins.scala...
+// Exiting paste mode... now interpreting.
+7
+val joined: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 7 more fields]
+
+
+scala> Pasting file ch12_21_removing_duplicate_rows.scala...
+// Exiting paste mode... now interpreting.
+Before: 8, after distinct: 7
+
+
+scala> Pasting file ch12_22_removing_duplicate_rows.scala...
+// Exiting paste mode... now interpreting.
+7
+val onePerCustomerBook: org.apache.spark.sql.Dataset[org.apache.spark.sql.Row] = [order_id: int, customer_id: string ... 5 more fields]
+
+
+scala> Pasting file ch12_23_removing_duplicate_rows.scala...
+// Exiting paste mode... now interpreting.
++--------+-----------+-----------+-----+
+|order_id|customer_id|       book|count|
++--------+-----------+-----------+-----+
+|    1005|         C4|Spark Guide|    2|
++--------+-----------+-----------+-----+
+
+
+
+scala> Pasting file ch12_24_grouping_and_aggregation.scala...
+// Exiting paste mode... now interpreting.
++---------+-----+
+|     city|count|
++---------+-----+
+|  Calgary|    3|
+|  Toronto|    2|
+|Vancouver|    1|
++---------+-----+
+
++---------+-----------+
+|     city|sum(amount)|
++---------+-----------+
+|  Calgary|       90.0|
+|  Toronto|      220.0|
+|Vancouver|       50.0|
++---------+-----------+
+
+val cleanOrders: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 5 more fields]
+
+
+scala> Pasting file ch12_25_multiple_aggregations_with_agg.scala...
+// Exiting paste mode... now interpreting.
++---------+------+----------+----------+----------+---------+
+|     city|orders|books_sold|avg_amount|max_amount|customers|
++---------+------+----------+----------+----------+---------+
+|  Calgary|     3|         4|      45.0|      50.0|        2|
+|  Toronto|     2|         5|     110.0|     150.0|        2|
+|Vancouver|     1|         1|      50.0|      50.0|        1|
++---------+------+----------+----------+----------+---------+
+
+val citySummary: org.apache.spark.sql.DataFrame = [city: string, orders: bigint ... 4 more fields]
+
+
+scala> Pasting file ch12_26_grouping_by_multiple_columns.scala...
+// Exiting paste mode... now interpreting.
++---------+-------------+----------+
+|     city|         book|books_sold|
++---------+-------------+----------+
+|  Calgary|Hive Handbook|         1|
+|  Calgary|  Spark Guide|         3|
+|  Toronto| Scala Basics|         2|
+|  Toronto|  Spark Guide|         3|
+|Vancouver|  Spark Guide|         1|
++---------+-------------+----------+
+
+
+
+scala> Pasting file ch12_27_filtering_on_an_aggregated_result.scala...
+// Exiting paste mode... now interpreting.
++-------+-----------+
+|   city|total_sales|
++-------+-----------+
+|Toronto|      220.0|
++-------+-----------+
+
+
+
+scala> Pasting file ch12_28_pivot_tables.scala...
+// Exiting paste mode... now interpreting.
++---------+-------------+------------+-----------+
+|     city|Hive Handbook|Scala Basics|Spark Guide|
++---------+-------------+------------+-----------+
+|  Calgary|            1|           0|          3|
+|  Toronto|            0|           2|          3|
+|Vancouver|            0|           0|          1|
++---------+-------------+------------+-----------+
+
+
+
+scala> Pasting file ch12_29_working_with_arrays_explode_and_collect.scala...
+// Exiting paste mode... now interpreting.
++--------+-------------+
+|order_id|         book|
++--------+-------------+
+|    2001|  Spark Guide|
+|    2001| Scala Basics|
+|    2002|Hive Handbook|
++--------+-------------+
+
+val webOrders: org.apache.spark.sql.DataFrame = [order_id: int, books: array<string>]
+
+
+scala> Pasting file ch12_30_working_with_arrays_explode_and_collect.scala...
+// Exiting paste mode... now interpreting.
++-----------+----------------------------+
+|customer_id|books                       |
++-----------+----------------------------+
+|C1         |[Hive Handbook, Spark Guide]|
+|C2         |[Scala Basics]              |
+|C3         |[Spark Guide]               |
+|C4         |[Spark Guide]               |
+|C5         |[Spark Guide]               |
++-----------+----------------------------+
+
+
+
+scala> Pasting file ch12_31_user_defined_functions_udfs.scala...
+// Exiting paste mode... now interpreting.
++-------------+-----+
+|         book| code|
++-------------+-----+
+|Hive Handbook|HI-HA|
+| Scala Basics|SC-BA|
+|  Spark Guide|SP-GU|
++-------------+-----+
+
+val bookCode: org.apache.spark.sql.expressions.UserDefinedFunction = SparkUserDefinedFunction($Lambda/0x00007fc6615858f0@54b828d1,StringType,ArraySeq(Some(StringEncoder)),Some(StringEncoder),None,true,true)
+
+
+scala> Pasting file ch12_32_user_defined_functions_udfs.scala...
+// Exiting paste mode... now interpreting.
++-----+
+| code|
++-----+
+|HI-HA|
++-----+
+
+
+
+scala> Pasting file ch12_33_combining_dataframes_with_union.scala...
+// Exiting paste mode... now interpreting.
++--------+-------+
+|order_id|   city|
++--------+-------+
+|    1001|Calgary|
+|    1101|Toronto|
++--------+-------+
+
+val september: org.apache.spark.sql.DataFrame = [order_id: int, city: string]
+val october: org.apache.spark.sql.DataFrame = [city: string, order_id: int]
+
+
+scala> 

@@ -1,0 +1,10 @@
++-----+-------+--------+
+| name| salary|pay_band|
++-----+-------+--------+
+|Anita|72000.0|  Senior|
+| Ravi|61000.0|Standard|
+| Lena|58000.0|Standard|
+| Omar|61000.0|Standard|
+|  Mei|66000.0|  Senior|
+|Jonas|   NULL| Unknown|
++-----+-------+--------+

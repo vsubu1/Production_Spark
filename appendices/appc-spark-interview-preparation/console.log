@@ -1,0 +1,495 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.12.1)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file appc_01_how_do_you_create_an_rdd_from_a_collecti.scala...
+// Exiting paste mode... now interpreting.
+50.0, 35.0, 15.0, 22.0
+2
+val prices: org.apache.spark.rdd.RDD[Double] = ParallelCollectionRDD[0] at parallelize at appc_01_how_do_you_create_an_rdd_from_a_collecti.scala:1
+
+
+scala> Pasting file appc_02_how_do_you_transform_every_element.scala...
+// Exiting paste mode... now interpreting.
+42.0, 63.0
+val withTax: org.apache.spark.rdd.RDD[Double] = MapPartitionsRDD[2] at map at appc_02_how_do_you_transform_every_element.scala:1
+
+
+scala> Pasting file appc_03_how_do_you_keep_only_some_elements.scala...
+// Exiting paste mode... now interpreting.
+7, 8, 9, 10
+val quantities: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[3] at parallelize at appc_03_how_do_you_keep_only_some_elements.scala:1
+
+
+scala> Pasting file appc_04_write_a_word_count.scala...
+// Exiting paste mode... now interpreting.
+(great,3), (book,1), (price,1), (service,1)
+val reviews: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[5] at parallelize at appc_04_write_a_word_count.scala:1
+val counts: org.apache.spark.rdd.RDD[(String, Int)] = ShuffledRDD[8] at reduceByKey at appc_04_write_a_word_count.scala:6
+
+
+scala> Pasting file appc_05_how_do_you_add_up_all_the_elements.scala...
+// Exiting paste mode... now interpreting.
+310
+310.0
+val amounts: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[9] at parallelize at appc_05_how_do_you_add_up_all_the_elements.scala:1
+
+
+scala> Pasting file appc_06_how_do_you_aggregate_values_by_key.scala...
+// Exiting paste mode... now interpreting.
+(Calgary,90), (Toronto,70)
+val citySales: org.apache.spark.rdd.RDD[(String, Int)] = ParallelCollectionRDD[11] at parallelize at appc_06_how_do_you_aggregate_values_by_key.scala:1
+
+
+scala> Pasting file appc_07_what_is_the_difference_between_groupbyke.scala...
+// Exiting paste mode... now interpreting.
+(Calgary,90), (Toronto,70)
+(Calgary,90), (Toronto,70)
+val citySales: org.apache.spark.rdd.RDD[(String, Int)] = ParallelCollectionRDD[13] at parallelize at appc_07_what_is_the_difference_between_groupbyke.scala:1
+
+
+scala> Pasting file appc_08_how_do_you_sort_a_pair_rdd.scala...
+// Exiting paste mode... now interpreting.
+(Maple Tales,5), (Scala Basics,8), (Spark Guide,12)
+(Spark Guide,12), (Scala Basics,8), (Maple Tales,5)
+val stock: org.apache.spark.rdd.RDD[(String, Int)] = ParallelCollectionRDD[17] at parallelize at appc_08_how_do_you_sort_a_pair_rdd.scala:1
+
+
+scala> Pasting file appc_09_how_do_you_remove_duplicates.scala...
+// Exiting paste mode... now interpreting.
+Calgary, Toronto
+val cities: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[26] at parallelize at appc_09_how_do_you_remove_duplicates.scala:1
+
+
+scala> Pasting file appc_10_how_do_you_combine_two_rdds.scala...
+// Exiting paste mode... now interpreting.
+C1, C2, C2, C3
+val september: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[30] at parallelize at appc_10_how_do_you_combine_two_rdds.scala:1
+val october: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[31] at parallelize at appc_10_how_do_you_combine_two_rdds.scala:2
+
+
+scala> Pasting file appc_11_how_do_you_find_the_common_elements_of_t.scala...
+// Exiting paste mode... now interpreting.
+C2, C4
+val september: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[33] at parallelize at appc_11_how_do_you_find_the_common_elements_of_t.scala:1
+val october: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[34] at parallelize at appc_11_how_do_you_find_the_common_elements_of_t.scala:2
+
+
+scala> Pasting file appc_12_how_do_you_find_the_elements_missing_fro.scala...
+// Exiting paste mode... now interpreting.
+C1
+val september: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[41] at parallelize at appc_12_how_do_you_find_the_elements_missing_fro.scala:1
+val october: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[42] at parallelize at appc_12_how_do_you_find_the_elements_missing_fro.scala:2
+
+
+scala> Pasting file appc_13_how_do_you_create_all_combinations_of_tw.scala...
+// Exiting paste mode... now interpreting.
+(Paperback,East), (Paperback,West), (eBook,East), (eBook,West)
+val formats: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[47] at parallelize at appc_13_how_do_you_create_all_combinations_of_tw.scala:1
+val regions: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[48] at parallelize at appc_13_how_do_you_create_all_combinations_of_tw.scala:2
+
+
+scala> Pasting file appc_14_how_do_you_avoid_recomputing_an_rdd_used.scala...
+// Exiting paste mode... now interpreting.
+1000
+2000
+val expensive: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[51] at map at appc_14_how_do_you_avoid_recomputing_an_rdd_used.scala:1
+val res27: expensive.type = MapPartitionsRDD[51] at map at appc_14_how_do_you_avoid_recomputing_an_rdd_used.scala:1
+
+
+scala> Pasting file appc_15_how_do_you_count_the_occurrences_of_each.scala...
+// Exiting paste mode... now interpreting.
+(Paperback,1), (eBook,3)
+val formats: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[52] at parallelize at appc_15_how_do_you_count_the_occurrences_of_each.scala:1
+
+
+scala> Pasting file appc_16_how_do_you_look_at_a_few_elements.scala...
+// Exiting paste mode... now interpreting.
+1001, 1002, 1003
+1001
+val orderIds: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[56] at parallelize at appc_16_how_do_you_look_at_a_few_elements.scala:1
+
+
+scala> Pasting file appc_17_how_do_you_calculate_an_average_in_one_p.scala...
+// Exiting paste mode... now interpreting.
+Average: 77.5
+val amounts: org.apache.spark.rdd.RDD[Double] = ParallelCollectionRDD[57] at parallelize at appc_17_how_do_you_calculate_an_average_in_one_p.scala:1
+val total: Double = 310.0
+val count: Int = 4
+
+
+scala> Pasting file appc_18_how_do_you_process_a_whole_partition_at.scala...
+// Exiting paste mode... now interpreting.
+3, 7, 11
+val quantities: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[58] at parallelize at appc_18_how_do_you_process_a_whole_partition_at.scala:1
+
+
+scala> Pasting file appc_19_dataframe_and_spark_sql_coding_questions.scala...
+// Exiting paste mode... now interpreting.
++--------+-----------+--------+------------+---+------+
+|order_id|customer_id|    city|       title|qty|amount|
++--------+-----------+--------+------------+---+------+
+|    1001|         C1| Calgary| Spark Guide|  1|  50.0|
+|    1002|         C2| Toronto|Scala Basics|  2|  70.0|
+|    1003|         C3| Calgary| Maple Tales|  3|  45.0|
+|    1004|         C2| Toronto| Spark Guide|  1|  50.0|
+|    1005|         C4|Edmonton| Maple Tales|  1|  15.0|
++--------+-----------+--------+------------+---+------+
+
+import org.apache.spark.sql.functions._
+import org.apache.spark.sql.expressions.Window
+val orders: org.apache.spark.sql.DataFrame = [order_id: int, customer_id: string ... 4 more fields]
+
+
+scala> Pasting file appc_20_how_do_you_select_columns.scala...
+// Exiting paste mode... now interpreting.
++--------+------------+
+|order_id|       title|
++--------+------------+
+|    1001| Spark Guide|
+|    1002|Scala Basics|
++--------+------------+
+only showing top 2 rows
+
+
+scala> Pasting file appc_21_how_do_you_filter_rows_show_two_ways.scala...
+// Exiting paste mode... now interpreting.
++--------+------+
+|order_id|amount|
++--------+------+
+|    1002|  70.0|
+|    1004|  50.0|
++--------+------+
+
++--------+------+
+|order_id|amount|
++--------+------+
+|    1002|  70.0|
+|    1004|  50.0|
++--------+------+
+
+
+
+scala> Pasting file appc_22_how_do_you_add_a_calculated_column.scala...
+// Exiting paste mode... now interpreting.
++--------+---+------+----------+
+|order_id|qty|amount|unit_price|
++--------+---+------+----------+
+|    1001|  1|  50.0|      50.0|
+|    1002|  2|  70.0|      35.0|
+|    1003|  3|  45.0|      15.0|
+|    1004|  1|  50.0|      50.0|
+|    1005|  1|  15.0|      15.0|
++--------+---+------+----------+
+
+
+
+scala> Pasting file appc_23_how_do_you_calculate_several_aggregates.scala...
+// Exiting paste mode... now interpreting.
++--------+------+-------+-------+
+|    city|orders|revenue|largest|
++--------+------+-------+-------+
+| Calgary|     2|   95.0|   50.0|
+|Edmonton|     1|   15.0|   15.0|
+| Toronto|     2|  120.0|   70.0|
++--------+------+-------+-------+
+
+
+
+scala> Pasting file appc_24_how_do_you_sort_in_descending_order.scala...
+// Exiting paste mode... now interpreting.
++--------+------+
+|order_id|amount|
++--------+------+
+|    1002|  70.0|
+|    1001|  50.0|
+|    1004|  50.0|
+|    1003|  45.0|
+|    1005|  15.0|
++--------+------+
+
+
+
+scala> Pasting file appc_25_how_do_you_join_two_dataframes_show_an_i.scala...
+// Exiting paste mode... now interpreting.
++--------+-----+
+|order_id| name|
++--------+-----+
+|    1001|Priya|
+|    1002|Arjun|
+|    1003|Maria|
+|    1004|Arjun|
++--------+-----+
+
++--------+-----+
+|order_id| name|
++--------+-----+
+|    1001|Priya|
+|    1002|Arjun|
+|    1003|Maria|
+|    1004|Arjun|
+|    1005| NULL|
++--------+-----+
+
+val customers: org.apache.spark.sql.DataFrame = [customer_id: string, name: string]
+
+
+scala> Pasting file appc_26_how_do_you_find_rows_with_no_match_in_an.scala...
+// Exiting paste mode... now interpreting.
++--------+-----------+
+|order_id|customer_id|
++--------+-----------+
+|    1005|         C4|
++--------+-----------+
+
+
+
+scala> Pasting file appc_27_how_do_you_remove_duplicates_overall_and.scala...
+// Exiting paste mode... now interpreting.
+6
+5
+4
+val repeated: org.apache.spark.sql.Dataset[org.apache.spark.sql.Row] = [order_id: int, customer_id: string ... 4 more fields]
+
+
+scala> Pasting file appc_28_how_do_you_replace_or_remove_null_values.scala...
+// Exiting paste mode... now interpreting.
++---+-------+------+
+| id|   city|amount|
++---+-------+------+
+|  1|Calgary|  50.0|
+|  2|Unknown|   0.0|
++---+-------+------+
+
+1
+val withNulls: org.apache.spark.sql.DataFrame = [id: int, city: string ... 1 more field]
+
+
+scala> Pasting file appc_29_how_do_you_change_the_type_of_a_column.scala...
+// Exiting paste mode... now interpreting.
++--------+------+
+|order_id|amount|
++--------+------+
+|    1001|  50.0|
+|    1002|  NULL|
++--------+------+
+
+val raw: org.apache.spark.sql.DataFrame = [order_id: string, amount: string]
+
+
+scala> Pasting file appc_30_how_do_you_write_an_if_else_column.scala...
+// Exiting paste mode... now interpreting.
++--------+------+------+
+|order_id|amount| level|
++--------+------+------+
+|    1001|  50.0|  High|
+|    1002|  70.0|  High|
+|    1003|  45.0|Medium|
+|    1004|  50.0|  High|
+|    1005|  15.0|   Low|
++--------+------+------+
+
+
+
+scala> Pasting file appc_31_how_do_you_use_a_udf_and_why_should_you.scala...
+// Exiting paste mode... now interpreting.
++------------+----+
+|       title|code|
++------------+----+
+| Maple Tales|  MT|
+|Scala Basics|  SB|
+| Spark Guide|  SG|
++------------+----+
+
+val initials: org.apache.spark.sql.expressions.UserDefinedFunction = SparkUserDefinedFunction($Lambda/0x00007f081155b4b8@6b995242,StringType,ArraySeq(Some(StringEncoder)),Some(StringEncoder),None,true,true)
+
+
+scala> Pasting file appc_32_how_do_you_turn_an_array_into_rows.scala...
+// Exiting paste mode... now interpreting.
++---------+------------+
+|basket_id|       title|
++---------+------------+
+|        1| Spark Guide|
+|        1| Maple Tales|
+|        2|Scala Basics|
++---------+------------+
+
+val baskets: org.apache.spark.sql.DataFrame = [basket_id: int, titles: array<string>]
+
+
+scala> Pasting file appc_33_how_do_you_keep_the_largest_order_of_eac.scala...
+// Exiting paste mode... now interpreting.
++-----------+--------+------+
+|customer_id|order_id|amount|
++-----------+--------+------+
+|         C1|    1001|  50.0|
+|         C2|    1002|  70.0|
+|         C3|    1003|  45.0|
+|         C4|    1005|  15.0|
++-----------+--------+------+
+
+val byCustomer: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@3b0341ea
+
+
+scala> Pasting file appc_34_what_is_the_difference_between_rank_dens.scala...
+// Exiting paste mode... now interpreting.
++--------+------+----+----------+----------+
+|order_id|amount|rank|dense_rank|row_number|
++--------+------+----+----------+----------+
+|    1002|  70.0|   1|         1|         1|
+|    1001|  50.0|   2|         2|         2|
+|    1004|  50.0|   2|         2|         3|
+|    1003|  45.0|   4|         3|         4|
+|    1005|  15.0|   5|         4|         5|
++--------+------+----+----------+----------+
+
+val byAmount: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@76cb3c4e
+
+
+scala> Pasting file appc_35_how_do_you_calculate_a_running_total.scala...
+// Exiting paste mode... now interpreting.
++--------+------+-------------+
+|order_id|amount|running_total|
++--------+------+-------------+
+|    1001|  50.0|         50.0|
+|    1002|  70.0|        120.0|
+|    1003|  45.0|        165.0|
+|    1004|  50.0|        215.0|
+|    1005|  15.0|        230.0|
++--------+------+-------------+
+
+val running: org.apache.spark.sql.expressions.WindowSpec = org.apache.spark.sql.expressions.WindowSpec@4f8cb02e
+
+
+scala> Pasting file appc_36_how_do_you_pivot_rows_into_columns.scala...
+// Exiting paste mode... now interpreting.
++--------+-----------+------------+-----------+
+|    city|Maple Tales|Scala Basics|Spark Guide|
++--------+-----------+------------+-----------+
+| Calgary|          3|           0|          1|
+|Edmonton|          1|           0|          0|
+| Toronto|          0|           2|          1|
++--------+-----------+------------+-----------+
+
+
+
+scala> Pasting file appc_37_how_do_you_combine_dataframes_with_colum.scala...
+// Exiting paste mode... now interpreting.
++---+-------+
+| id|   city|
++---+-------+
+|  1|Calgary|
+|  2|Toronto|
++---+-------+
+
+val a: org.apache.spark.sql.DataFrame = [id: int, city: string]
+val b: org.apache.spark.sql.DataFrame = [city: string, id: int]
+
+
+scala> Pasting file appc_38_how_do_you_write_and_read_parquet_files.scala...
+// Exiting paste mode... now interpreting.
+
+[Stage 117:>                                                        (0 + 4) / 4]
+
+                                                                                
+5
+
+
+scala> Pasting file appc_39_how_do_you_write_and_read_csv_files_with.scala...
+// Exiting paste mode... now interpreting.
+root
+ |-- order_id: integer (nullable = true)
+ |-- customer_id: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- title: string (nullable = true)
+ |-- qty: integer (nullable = true)
+ |-- amount: double (nullable = true)
+
+
+
+scala> Pasting file appc_40_how_do_you_run_sql_on_a_dataframe.scala...
+// Exiting paste mode... now interpreting.
++--------+-----+
+|    city|books|
++--------+-----+
+| Calgary|    4|
+| Toronto|    3|
+|Edmonton|    1|
++--------+-----+
+
+
+
+scala> Pasting file appc_41_how_do_you_change_the_number_of_partitio.scala...
+// Exiting paste mode... now interpreting.
+8
+2
+val numbers: org.apache.spark.sql.Dataset[Long] = [id: bigint]
+
+
+scala> Pasting file appc_42_how_do_you_force_a_broadcast_join.scala...
+// Exiting paste mode... now interpreting.
+true
+val cityProvince: org.apache.spark.sql.DataFrame = [city: string, province: string]
+val joined: org.apache.spark.sql.DataFrame = [city: string, order_id: int ... 5 more fields]
+
+
+scala> Pasting file appc_43_how_do_you_count_distinct_values_per_gro.scala...
+// Exiting paste mode... now interpreting.
++--------+---------+
+|    city|customers|
++--------+---------+
+| Calgary|        2|
+|Edmonton|        1|
+| Toronto|        1|
++--------+---------+
+
+
+
+scala> Pasting file appc_44_how_do_you_combine_and_extract_parts_of.scala...
+// Exiting paste mode... now interpreting.
++------------+----------------------+------+
+|title       |label                 |prefix|
++------------+----------------------+------+
+|Maple Tales |Calgary | Maple Tales |MAP   |
+|Spark Guide |Calgary | Spark Guide |SPA   |
+|Maple Tales |Edmonton | Maple Tales|MAP   |
+|Scala Basics|Toronto | Scala Basics|SCA   |
+|Spark Guide |Toronto | Spark Guide |SPA   |
++------------+----------------------+------+
+
+
+
+scala> Pasting file appc_45_how_do_you_calculate_the_days_between_tw.scala...
+// Exiting paste mode... now interpreting.
++-----+-----------+
+| name|days_member|
++-----+-----------+
+|Priya|        254|
+|Arjun|        299|
++-----+-----------+
+
+val members: org.apache.spark.sql.DataFrame = [name: string, joined: string]
+
+
+scala> Pasting file appc_46_how_do_you_use_a_typed_dataset.scala...
+// Exiting paste mode... now interpreting.
+class OrderRow
+
+
+scala> Pasting file appc_47_how_do_you_use_a_typed_dataset.scala...
+// Exiting paste mode... now interpreting.
+Maple Tales, Scala Basics
+val orderDS: org.apache.spark.sql.Dataset[OrderRow] = [order_id: int, customer_id: string ... 4 more fields]
+
+
+scala> 

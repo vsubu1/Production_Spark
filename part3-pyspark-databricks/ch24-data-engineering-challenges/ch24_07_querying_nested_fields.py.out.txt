@@ -1,0 +1,8 @@
++--------+-------------+---------+----------+--------------+
+|order_id|customer_name|     city|item_count|   first_title|
++--------+-------------+---------+----------+--------------+
+|    5001|        Priya|  Calgary|         2|   Spark Guide|
+|    5002|        Arjun|  Toronto|         1|Prairie Nights|
+|    5003|        Maria|Vancouver|         2|  Scala Basics|
+|    5004|        Priya|  Calgary|         1|  Rocky Trails|
++--------+-------------+---------+----------+--------------+

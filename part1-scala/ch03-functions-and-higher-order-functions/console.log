@@ -1,0 +1,95 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch03_01_defining_methods.scala...
+// Exiting paste mode... now interpreting.
+10.0
+def calculateTax(amount: Double, rate: Double): Double
+
+
+scala> Pasting file ch03_02_defining_methods.scala...
+// Exiting paste mode... now interpreting.
+4.0
+def calculateTax(amount: Double, rate: Double): Double
+
+
+scala> Pasting file ch03_03_defining_methods.scala...
+// Exiting paste mode... now interpreting.
+5.0
+13.0
+def calculateTax(amount: Double, rate: Double): Double
+
+
+scala> Pasting file ch03_04_defining_methods.scala...
+// Exiting paste mode... now interpreting.
+15.0
+def calculateTax(amount: Double, rate: Double): Double
+
+
+scala> Pasting file ch03_05_anonymous_functions_lambdas.scala...
+// Exiting paste mode... now interpreting.
+49.99
+val addShipping: Double => Double = $Lambda/0x00007ff470bb37e0@7976560c
+
+
+scala> Pasting file ch03_06_higher_order_functions.scala...
+// Exiting paste mode... now interpreting.
+90.0
+90.0
+def applyPromotion(amount: Double, promotion: Double => Double): Double
+val tenPercentOff: Double => Double = $Lambda/0x00007ff470bc5098@7a6a4327
+val tenDollarsOff: Double => Double = $Lambda/0x00007ff470bc5480@56290dd0
+
+
+scala> Pasting file ch03_07_higher_order_functions.scala...
+// Exiting paste mode... now interpreting.
+150.0
+def discountOf(percent: Double): Double => Double
+val blackFridayDiscount: Double => Double = $Lambda/0x00007ff470bc6d18@72201591
+
+
+scala> Pasting file ch03_08_common_higher_order_functions.scala...
+// Exiting paste mode... now interpreting.
+With tax: List(47.25, 126.0, 31.5, 84.0)
+Large orders: List(120.0, 80.0)
+Total sales: 275.0
+val orderAmounts: List[Double] = List(45.0, 120.0, 30.0, 80.0)
+val withTax: List[Double] = List(47.25, 126.0, 31.5, 84.0)
+val largeOrders: List[Double] = List(120.0, 80.0)
+val totalSales: Double = 275.0
+
+
+scala> Pasting file ch03_09_common_higher_order_functions.scala...
+// Exiting paste mode... now interpreting.
+List(Scala Basics, Spark Guide, Hive Handbook)
+val orderLines: List[String] = List(Scala Basics,Spark Guide, Hive Handbook)
+val books: List[String] = List(Scala Basics, Spark Guide, Hive Handbook)
+
+
+scala> Pasting file ch03_10_scala_function_currying_advanced.scala...
+// Exiting paste mode... now interpreting.
+105.0
+def addTax(rate: Double)(amount: Double): Double
+
+
+scala> Pasting file ch03_11_scala_function_currying_advanced.scala...
+// Exiting paste mode... now interpreting.
+210.0
+226.0
+def addTax(rate: Double)(amount: Double): Double
+val addAlbertaTax: Double => Double = $Lambda/0x00007ff470be8648@4624f134
+val addOntarioTax: Double => Double = $Lambda/0x00007ff470be8a38@48e9436e
+
+
+scala> 

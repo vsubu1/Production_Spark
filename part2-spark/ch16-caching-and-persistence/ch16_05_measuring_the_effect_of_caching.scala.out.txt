@@ -1,0 +1,4 @@
+Without cache, run 1: 4.17 seconds
+Without cache, run 2: 1.40 seconds
+With cache, run 1 (fills the cache): 3.31 seconds
+With cache, run 2: 1.38 seconds

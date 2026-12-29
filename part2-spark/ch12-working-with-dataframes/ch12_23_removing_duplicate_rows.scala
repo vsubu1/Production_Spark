@@ -1,0 +1,5 @@
+orders.groupBy(orders.columns.map(col).toSeq: _*)
+  .count()
+  .where($"count" > 1)
+  .select("order_id", "customer_id", "book", "count")
+  .show()

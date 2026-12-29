@@ -1,0 +1,3 @@
+With tax: List(47.25, 126.0, 31.5, 84.0)
+Large orders: List(120.0, 80.0)
+Total sales: 275.0

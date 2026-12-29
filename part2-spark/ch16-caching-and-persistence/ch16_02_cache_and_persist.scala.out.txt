@@ -1,0 +1,5 @@
+Processing 50.0
+Processing 70.0
+Processing 150.0
+Count: 3
+Total: 283.5

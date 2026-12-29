@@ -1,0 +1,6 @@
+Reserved                300 MB    4.9% of heap
+User memory            2338 MB   38.0% of heap
+Spark memory           3506 MB   57.1% of heap
+  Storage              1753 MB   28.5% of heap
+  Execution            1753 MB   28.5% of heap
+Memory overhead         614 MB  (outside the heap)

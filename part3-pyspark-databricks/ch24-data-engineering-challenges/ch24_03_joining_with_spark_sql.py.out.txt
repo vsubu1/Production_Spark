@@ -1,0 +1,12 @@
++---------+------------+-------+-------+---------+
+|s_suppkey|      s_name| nation| region|s_acctbal|
++---------+------------+-------+-------+---------+
+|        1|Supplier#001| CANADA|AMERICA|  5755.94|
+|        2|Supplier#002| CANADA|AMERICA|  4032.68|
+|        3|Supplier#003|GERMANY| EUROPE|   4192.4|
+|        4|Supplier#004|  INDIA|   ASIA|  4641.08|
+|        5|Supplier#005|  JAPAN|   ASIA|  -283.84|
+|        6|Supplier#006|ALGERIA| AFRICA|  1365.79|
+|        7|Supplier#007| BRAZIL|AMERICA|  6820.35|
+|        8|Supplier#008| FRANCE| EUROPE|  7627.85|
++---------+------------+-------+-------+---------+

@@ -1,0 +1,4 @@
+Application started
+Loading the catalog...
+2
+Spark Guide

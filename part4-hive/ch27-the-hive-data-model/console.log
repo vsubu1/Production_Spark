@@ -1,0 +1,133 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch27_01_our_running_example.scala...
+// Exiting paste mode... now interpreting.
++------+-----+-------+-------+----------+-------+
+|emp_id| name| salary|dept_id|manager_id|country|
++------+-----+-------+-------+----------+-------+
+|     1|Anita|72000.0|    100|      NULL|     CA|
+|     2| Ravi|61000.0|    100|         1|     CA|
+|     3| Lena|58000.0|    200|         1|     US|
+|     4| Omar|54000.0|    200|         3|     US|
+|     5|  Mei|66000.0|    300|         1|     CA|
+|     6|Jonas|49000.0|    500|         3|     US|
++------+-----+-------+-------+----------+-------+
+
+
+
+scala> Pasting file ch27_02_managed_tables.scala...
+// Exiting paste mode... now interpreting.
++------+-----+-------+-------+----------+-------+
+|emp_id| name| salary|dept_id|manager_id|country|
++------+-----+-------+-------+----------+-------+
+|     7|Priya|57000.0|    300|         5|     CA|
+|     8|Tomas|52000.0|    200|         3|     US|
++------+-----+-------+-------+----------+-------+
+
+import java.nio.file.{Files, Paths}
+
+
+scala> Pasting file ch27_03_external_tables.scala...
+// Exiting paste mode... now interpreting.
++----+-------+
+|name| salary|
++----+-------+
+|Sara|63000.0|
++----+-------+
+
+Files still exist: true
+import java.io.File
+
+
+scala> Pasting file ch27_04_external_tables.scala...
+// Exiting paste mode... now interpreting.
++--------+---------+-------+
+|col_name|data_type|comment|
++--------+---------+-------+
+|    Type|  MANAGED|       |
+|Provider|     hive|       |
++--------+---------+-------+
+
+
+
+scala> Pasting file ch27_05_partitions.scala...
+// Exiting paste mode... now interpreting.
+val res9: org.apache.spark.sql.DataFrame = []
+
+
+scala> Pasting file ch27_06_static_partitioning.scala...
+// Exiting paste mode... now interpreting.
++----------+
+| partition|
++----------+
+|country=CA|
++----------+
+
+
+
+scala> Pasting file ch27_07_dynamic_partitioning.scala...
+// Exiting paste mode... now interpreting.
++----------+
+| partition|
++----------+
+|country=CA|
+|country=US|
++----------+
+
++-------+---------+
+|country|employees|
++-------+---------+
+|     CA|        3|
+|     US|        3|
++-------+---------+
+
+
+
+scala> Pasting file ch27_08_buckets.scala...
+// Exiting paste mode... now interpreting.
++--------------+----------+-------+
+|      col_name| data_type|comment|
++--------------+----------+-------+
+|   Num Buckets|         4|       |
+|Bucket Columns|[`emp_id`]|       |
++--------------+----------+-------+
+
+
+
+scala> Pasting file ch27_09_creating_hive_tables_from_spark_datafram.scala...
+// Exiting paste mode... now interpreting.
++-------+--------+-----+
+|dept_id|    band|count|
++-------+--------+-----+
+|    100|    High|    2|
+|    200|Standard|    2|
+|    300|    High|    1|
+|    500|Standard|    1|
++-------+--------+-----+
+
+val salaryBands: org.apache.spark.sql.DataFrame = [dept_id: int, band: string ... 1 more field]
+
+
+scala> Pasting file ch27_10_creating_hive_tables_from_spark_datafram.scala...
+// Exiting paste mode... now interpreting.
++-----------------+--------+
+|via_dataframe_api|via_ctas|
++-----------------+--------+
+|                4|       4|
++-----------------+--------+
+
+
+
+scala> 

@@ -1,0 +1,13 @@
++--------+----------+-----+---------+--------------+----------+
+|order_id|order_date| name|     city|         title|line_total|
++--------+----------+-----+---------+--------------+----------+
+|    1001|2026-09-24|Priya|  Calgary|   Spark Guide|     50.00|
+|    1002|2026-09-24|Arjun|  Toronto|  Scala Basics|     70.00|
+|    1003|2026-09-24|Maria|Vancouver|   Spark Guide|     50.00|
+|    1004|2026-09-24| Chen|  Toronto|  Rocky Trails|     54.00|
+|    1005|2026-09-25|Priya|  Calgary|   Maple Tales|     40.00|
+|    1006|2026-09-25| Omar|  Calgary|Prairie Nights|     66.00|
+|    1008|2026-09-25|Maria|Vancouver| Data at Scale|     45.00|
+|    1010|2026-09-26| Chen|  Toronto|   Spark Guide|    100.00|
+|    1011|2026-09-26| Lena| Edmonton|   Maple Tales|     40.00|
++--------+----------+-----+---------+--------------+----------+

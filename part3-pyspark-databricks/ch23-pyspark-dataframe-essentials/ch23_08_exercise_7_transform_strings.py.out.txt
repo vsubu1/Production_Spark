@@ -1,0 +1,10 @@
++-----+----------+-----------+----------+
+| name|name_lower|name_length|email_user|
++-----+----------+-----------+----------+
+|Anita|     anita|          5|     anita|
+| Ravi|      ravi|          4|      ravi|
+| Lena|      lena|          4|      NULL|
+| Omar|      omar|          4|      omar|
+|  Mei|       mei|          3|       mei|
+|Jonas|     jonas|          5|     jonas|
++-----+----------+-----------+----------+

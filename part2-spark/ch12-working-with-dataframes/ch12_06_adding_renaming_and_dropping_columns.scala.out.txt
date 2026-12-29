@@ -1,0 +1,8 @@
++--------+------------+---------------+
+|order_id|  book_upper|double_quantity|
++--------+------------+---------------+
+|    1001| SPARK GUIDE|              2|
+|    1002|SCALA BASICS|              4|
+|    1003| SPARK GUIDE|              2|
++--------+------------+---------------+
+only showing top 3 rows

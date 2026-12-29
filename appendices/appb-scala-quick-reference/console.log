@@ -1,0 +1,337 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.12.1)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file appb_01_val_and_var.scala...
+// Exiting paste mode... now interpreting.
+Maple Books has 115 books
+val storeName: String = Maple Books
+var booksInStock: Int = 115
+// mutated booksInStock
+
+
+scala> Pasting file appb_02_type_inference.scala...
+// Exiting paste mode... now interpreting.
+3 copies of Spark Guide at 50.0
+val title: String = Spark Guide
+val copies: Int = 3
+val price: Double = 50.0
+
+
+scala> Pasting file appb_03_string_interpolation.scala...
+// Exiting paste mode... now interpreting.
+Total: 45.5
+Total with tax: 47.78
+Path: C:\new\books
+val total: Double = 45.5
+
+
+scala> Pasting file appb_04_case_classes.scala...
+// Exiting paste mode... now interpreting.
+true
+Book(Scala Basics,35.0)
+class Book
+val a: Book = Book(Scala Basics,35.0)
+val b: Book = Book(Scala Basics,35.0)
+
+
+scala> Pasting file appb_05_pattern_matching.scala...
+// Exiting paste mode... now interpreting.
+out of stock
+low stock
+unknown value: N/A
+def classify(stock: Any): String
+
+
+scala> Pasting file appb_06_option.scala...
+// Exiting paste mode... now interpreting.
+Some(0.1)
+None
+0.0
+val discounts: scala.collection.immutable.Map[String,Double] = Map(Gold -> 0.1, Silver -> 0.05)
+
+
+scala> Pasting file appb_07_try_success_and_failure.scala...
+// Exiting paste mode... now interpreting.
+Parsed price: 45.5
+Could not parse 'abc': NumberFormatException
+import scala.util.{Try, Success, Failure}
+def parsePrice(text: String): scala.util.Try[Double]
+
+
+scala> Pasting file appb_08_either.scala...
+// Exiting paste mode... now interpreting.
+Right(2)
+Left(Invalid quantity: -1)
+def validateQuantity(qty: Int): Either[String,Int]
+
+
+scala> Pasting file appb_09_for_expressions.scala...
+// Exiting paste mode... now interpreting.
+List(Calgary-Paperback, Calgary-eBook, Toronto-Paperback)
+val cities: List[String] = List(Calgary, Toronto)
+val formats: List[String] = List(Paperback, eBook)
+val combinations: List[String] = List(Calgary-Paperback, Calgary-eBook, Toronto-Paperback)
+
+
+scala> Pasting file appb_10_lazy_val.scala...
+// Exiting paste mode... now interpreting.
+Application started
+Loading the catalog...
+2
+Spark Guide
+lazy val catalog: List[String] // unevaluated
+
+
+scala> Pasting file appb_11_traits_and_mixins.scala...
+// Exiting paste mode... now interpreting.
+94.5
+trait Discountable
+trait Taxable
+class OnlineOrder
+val order: OnlineOrder = OnlineOrder@1d395b77
+
+
+scala> Pasting file appb_12_higher_order_functions.scala...
+// Exiting paste mode... now interpreting.
+List(20.0, 30.0)
+def applyToAll(prices: List[Double], rule: Double => Double): List[Double]
+val halfPrice: Double => Double = $Lambda/0x00007f0e18c18438@443ca53a
+
+
+scala> Pasting file appb_13_currying.scala...
+// Exiting paste mode... now interpreting.
+10.0
+def shippingCost(ratePerKg: Double)(weightKg: Double): Double
+val standard: Double => Double = $Lambda/0x00007f0e18c19cd0@4e1ac67a
+
+
+scala> Pasting file appb_14_partial_functions.scala...
+// Exiting paste mode... now interpreting.
+false
+List(25.0)
+val pricePerCopy: PartialFunction[(Double, Int),Double] = <function1>
+
+
+scala> Pasting file appb_15_implicit_parameters.scala...
+// Exiting paste mode... now interpreting.
+45.0 CAD
+class Currency
+val cad: Currency = Currency(CAD)
+def label(amount: Double)(implicit currency: Currency): String
+
+
+scala> Pasting file appb_16_the_copy_method.scala...
+// Exiting paste mode... now interpreting.
+Order(1001,Calgary,Placed)
+Order(1001,Calgary,Shipped)
+class Order
+val placed: Order = Order(1001,Calgary,Placed)
+val shipped: Order = Order(1001,Calgary,Shipped)
+
+
+scala> Pasting file appb_17_sealed_traits.scala...
+// Exiting paste mode... now interpreting.
+gift card with 25.0 left
+trait Payment
+class Card
+class GiftCard
+object Cash
+def describe(p: Payment): String
+
+
+scala> Pasting file appb_18_companion_object_apply.scala...
+// Exiting paste mode... now interpreting.
+9781234567897
+class Isbn
+object Isbn
+
+
+scala> Pasting file appb_19_tuple_unpacking.scala...
+// Exiting paste mode... now interpreting.
+Maple Tales: 4
+Calgary -> 90.0
+Toronto -> 220.0
+val title: String = Maple Tales
+val copies: Int = 4
+
+
+scala> Pasting file appb_20_named_and_default_parameters.scala...
+// Exiting paste mode... now interpreting.
+Remind Priya in 7 days by email
+Remind Arjun in 7 days by SMS
+def reminder(name: String, days: Int, channel: String): String
+
+
+scala> Pasting file appb_21_variable_arguments.scala...
+// Exiting paste mode... now interpreting.
+50.0
+72.5
+def orderTotal(prices: Double*): Double
+
+
+scala> Pasting file appb_22_anonymous_functions_and_the_placeholder.scala...
+// Exiting paste mode... now interpreting.
+List(30, 10, 40, 20)
+List(3, 4)
+val quantities: List[Int] = List(3, 1, 4, 2)
+
+
+scala> Pasting file appb_23_map_filter_and_flatmap.scala...
+// Exiting paste mode... now interpreting.
+List(23, 12)
+List(Spark Guide;Maple Tales)
+List(Spark Guide, Maple Tales, Scala Basics)
+val orderLines: List[String] = List(Spark Guide;Maple Tales, Scala Basics)
+
+
+scala> Pasting file appb_24_zip_and_zipwithindex.scala...
+// Exiting paste mode... now interpreting.
+List((Spark Guide,12), (Maple Tales,5))
+List((Spark Guide,0), (Maple Tales,1))
+val titles: List[String] = List(Spark Guide, Maple Tales)
+val stock: List[Int] = List(12, 5)
+
+
+scala> Pasting file appb_25_sortby_and_sortwith.scala...
+// Exiting paste mode... now interpreting.
+List(Maple Tales, Scala Basics, Spark Guide)
+List(Spark Guide, Scala Basics, Maple Tales)
+class Book
+val books: List[Book] = List(Book(Spark Guide,50.0), Book(Maple Tales,15.0), Book(Scala Basics,35.0))
+
+
+scala> Pasting file appb_26_multi_line_strings.scala...
+// Exiting paste mode... now interpreting.
+SELECT city, SUM(amount)
+FROM orders
+GROUP BY city
+val query: String =
+SELECT city, SUM(amount)
+FROM orders
+GROUP BY city
+
+
+scala> Pasting file appb_27_ranges.scala...
+// Exiting paste mode... now interpreting.
+List(1, 5, 9)
+List(5, 3, 1)
+
+
+scala> Pasting file appb_28_implicit_classes.scala...
+// Exiting paste mode... now interpreting.
+42.0
+class PriceOps
+
+
+scala> Pasting file appb_29_futures.scala...
+// Exiting paste mode... now interpreting.
+Books in stock: 42
+import scala.concurrent.{Await, Future}
+import scala.concurrent.ExecutionContext.Implicits.global
+import scala.concurrent.duration._
+val stockCheck: scala.concurrent.Future[Int] = Future(Success(42))
+
+
+scala> Pasting file appb_30_covariance_t.scala...
+// Exiting paste mode... now interpreting.
+2
+class Book
+class Novel
+class Shelf
+def countItems(shelf: Shelf[Book]): Int
+val novels: Shelf[Novel] = Shelf@5e61725
+warning: previously defined object Book is not a companion to class Book.
+Companions must be defined together; you may wish to use :paste mode for this.
+
+
+scala> Pasting file appb_31_contravariance_t.scala...
+// Exiting paste mode... now interpreting.
+Book: Maple Tales
+class Book
+class Novel
+class Printer
+val bookPrinter: Printer[Book] = Printer@11cec1c7
+val novelPrinter: Printer[Novel] = Printer@11cec1c7
+warning: previously defined object Book is not a companion to class Book.
+Companions must be defined together; you may wish to use :paste mode for this.
+
+
+scala> Pasting file appb_32_invariance.scala...
+// Exiting paste mode... now interpreting.
+Maple Tales
+class Book
+class Novel
+class Basket
+val novelBasket: Basket[Novel] = Basket@4e755e52
+warning: previously defined object Book is not a companion to class Book.
+Companions must be defined together; you may wish to use :paste mode for this.
+
+
+scala> Pasting file appb_33_upper_type_bounds_t_upper.scala...
+// Exiting paste mode... now interpreting.
+Maple Tales
+class Book
+class Novel
+def cheapest[T <: Book](items: List[T]): T
+warning: previously defined object Book is not a companion to class Book.
+Companions must be defined together; you may wish to use :paste mode for this.
+
+
+scala> Pasting file appb_34_lower_type_bounds_t_lower.scala...
+// Exiting paste mode... now interpreting.
+List(Spark Guide, Maple Tales)
+class Book
+class Novel
+def addFirst[T >: Novel](item: T, items: List[Novel]): List[T]
+val shelf: List[Book] = List(Book@3de90e85, Novel@25a79fcc)
+warning: previously defined object Book is not a companion to class Book.
+Companions must be defined together; you may wish to use :paste mode for this.
+
+
+scala> Pasting file appb_35_context_bounds_t_ordering.scala...
+// Exiting paste mode... now interpreting.
+50.0
+Spark Guide
+def largest[T](items: List[T])(implicit evidence$1: Ordering[T]): T
+
+
+scala> Pasting file appb_36_the_type_class_pattern.scala...
+// Exiting paste mode... now interpreting.
+Spark Guide (50.0)
+3 items
+trait Summary
+class Book
+val bookSummary: Summary[Book] = $anonfun$1@574ec8f9
+val intSummary: Summary[Int] = $anonfun$2@32f388e5
+def describe[T](x: T)(implicit s: Summary[T]): String
+
+
+scala> Pasting file appb_37_encoders_in_spark_are_a_type_class.scala...
+// Exiting paste mode... now interpreting.
+class BookSale
+
+
+scala> Pasting file appb_38_encoders_in_spark_are_a_type_class.scala...
+// Exiting paste mode... now interpreting.
++-----------+------+
+|      title|copies|
++-----------+------+
+|Spark Guide|     4|
+|Maple Tales|     3|
++-----------+------+
+
+val salesDS: org.apache.spark.sql.Dataset[BookSale] = [title: string, copies: int]
+
+
+scala> 

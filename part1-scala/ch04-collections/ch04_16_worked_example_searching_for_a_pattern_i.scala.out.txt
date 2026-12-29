@@ -1,0 +1,5 @@
+Pattern exists: true
+First occurrence at index: 6
+Last occurrence at index: 52
+Total occurrences: 2
+All positions: List(6, 52)

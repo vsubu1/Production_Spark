@@ -1,0 +1,250 @@
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 4.2.0
+      /_/
+         
+Using Scala version 2.13.18 (OpenJDK 64-Bit Server VM, Java 21.0.11)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context available as 'sc' (master = local[4], app id = local-…).
+Spark session available as 'spark'.
+
+
+scala> Pasting file ch08_01_worked_example_word_count_in_mapreduce_a.scala...
+// Exiting paste mode... now interpreting.
+(book,1)
+(delivery,2)
+(fast,1)
+(great,3)
+(price,1)
+val reviews: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[0] at parallelize at ch08_01_worked_example_word_count_in_mapreduce_a.scala:1
+val wordCounts: org.apache.spark.rdd.RDD[(String, Int)] = ShuffledRDD[3] at reduceByKey at ch08_01_worked_example_word_count_in_mapreduce_a.scala:10
+
+
+scala> Pasting file ch08_02_fast.scala...
+// Exiting paste mode... now interpreting.
+val bigDF: org.apache.spark.sql.DataFrame = [id: bigint, bucket: bigint]
+val res3: Long = 100
+
+
+scala> Pasting file ch08_03_developer_friendly.scala...
+// Exiting paste mode... now interpreting.
++-------+-----------+
+|   city|avg(amount)|
++-------+-----------+
+|Calgary|       62.5|
+|Toronto|      120.0|
++-------+-----------+
+
+val orders: org.apache.spark.sql.DataFrame = [customer: string, city: string ... 1 more field]
+
+
+scala> Pasting file ch08_04_what_s_new_in_spark_4.scala...
+// Exiting paste mode... now interpreting.
+org.apache.spark.SparkNumberFormatException: [CAST_INVALID_INPUT] The value 'abc' of the type "STRING" cannot be cast to "INT" because it is malformed. Correct the value as per the syntax, or change its target type. Use `try_cast` to tolerate malformed input and return NULL instead. SQLSTATE: 22018
+== SQL (line 1, position 8) ==
+SELECT CAST('abc' AS INT) AS value
+       ^^^^^^^^^^^^^^^^^^
+
+  at org.apache.spark.sql.errors.QueryExecutionErrors$.invalidInputInCastToNumberError(QueryExecutionErrors.scala:148)
+  at org.apache.spark.sql.catalyst.util.UTF8StringUtils$.withException(UTF8StringUtils.scala:51)
+  at org.apache.spark.sql.catalyst.util.UTF8StringUtils$.toIntExact(UTF8StringUtils.scala:34)
+  at org.apache.spark.sql.catalyst.expressions.Cast.$anonfun$castToInt$2(Cast.scala:923)
+  at org.apache.spark.sql.catalyst.expressions.Cast.$anonfun$castToInt$2$adapted(Cast.scala:923)
+  at org.apache.spark.sql.catalyst.expressions.Cast.buildCast(Cast.scala:671)
+  at org.apache.spark.sql.catalyst.expressions.Cast.$anonfun$castToInt$1(Cast.scala:923)
+  at org.apache.spark.sql.catalyst.expressions.Cast.nullSafeEval(Cast.scala:1348)
+  at org.apache.spark.sql.catalyst.expressions.UnaryExpression.eval(Expression.scala:610)
+  at org.apache.spark.sql.catalyst.expressions.ToPrettyString.eval(ToPrettyString.scala:57)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.tryFold(expressions.scala:65)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.constantFolding(expressions.scala:95)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.$anonfun$constantFolding$4(expressions.scala:108)
+  at org.apache.spark.sql.catalyst.trees.UnaryLike.mapChildren(TreeNode.scala:1268)
+  at org.apache.spark.sql.catalyst.trees.UnaryLike.mapChildren$(TreeNode.scala:1267)
+  at org.apache.spark.sql.catalyst.expressions.UnaryExpression.mapChildren(Expression.scala:596)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.constantFolding(expressions.scala:108)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$$anonfun$apply$1.$anonfun$applyOrElse$1(expressions.scala:117)
+  at org.apache.spark.sql.catalyst.plans.QueryPlan.$anonfun$mapExpressions$1(QueryPlan.scala:264)
+  at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+  at org.apache.spark.sql.catalyst.plans.QueryPlan.transformExpression$1(QueryPlan.scala:264)
+  at org.apache.spark.sql.catalyst.plans.QueryPlan.recursiveTransform$1(QueryPlan.scala:276)
+  at org.apache.spark.sql.catalyst.plans.QueryPlan.$anonfun$mapExpressions$4(QueryPlan.scala:282)
+  at scala.collection.immutable.List.map(List.scala:236)
+  at scala.collection.immutable.List.map(List.scala:79)
+  at org.apache.spark.sql.catalyst.plans.QueryPlan.recursiveTransform$1(QueryPlan.scala:282)
+  at org.apache.spark.sql.catalyst.plans.QueryPlan.$anonfun$mapExpressions$5(QueryPlan.scala:287)
+  at org.apache.spark.sql.catalyst.trees.TreeNode.mapProductIterator(TreeNode.scala:337)
+  at org.apache.spark.sql.catalyst.plans.QueryPlan.mapExpressions(QueryPlan.scala:287)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$$anonfun$apply$1.applyOrElse(expressions.scala:117)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$$anonfun$apply$1.applyOrElse(expressions.scala:116)
+  at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:495)
+  at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+  at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:495)
+  at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:37)
+  at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:360)
+  at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:356)
+  at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+  at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+  at org.apache.spark.sql.catalyst.trees.TreeNode.transformWithPruning(TreeNode.scala:461)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.apply(expressions.scala:116)
+  at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.apply(expressions.scala:50)
+  at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+  at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+  at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+  at scala.collection.immutable.List.foldLeft(List.scala:79)
+  at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+  at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+  at scala.collection.immutable.List.foreach(List.scala:323)
+  at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+  at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+  at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+  at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+  at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyOptimizedPlan$2(QueryExecution.scala:319)
+  at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+  at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$3(QueryExecution.scala:410)
+  at org.apache.spark.sql.execution.QueryExecution.withQueryExecutionId(QueryExecution.scala:429)
+  at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:410)
+  at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:872)
+  at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:409)
+  at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)
+  at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:408)
+  at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyOptimizedPlan$1(QueryExecution.scala:315)
+  at scala.util.Try$.apply(Try.scala:217)
+  at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1407)
+  at org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1457)
+  at org.apache.spark.util.LazyTry.get(LazyTry.scala:61)
+  at org.apache.spark.sql.execution.QueryExecution.$anonfun$optimizedPlan$1(QueryExecution.scala:330)
+  at org.apache.spark.sql.execution.QueryExecution.withAbortTransactionOnFailure(QueryExecution.scala:632)
+  at org.apache.spark.sql.execution.QueryExecution.optimizedPlan(QueryExecution.scala:330)
+  at org.apache.spark.sql.execution.QueryExecution.assertOptimized(QueryExecution.scala:333)
+  at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyExecutedPlan$1(QueryExecution.scala:356)
+  at scala.util.Try$.apply(Try.scala:217)
+  at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1407)
+  at org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1457)
+  at org.apache.spark.util.LazyTry.get(LazyTry.scala:61)
+  at org.apache.spark.sql.execution.QueryExecution.$anonfun$executedPlan$1(QueryExecution.scala:371)
+  at org.apache.spark.sql.execution.QueryExecution.withAbortTransactionOnFailure(QueryExecution.scala:632)
+  at org.apache.spark.sql.execution.QueryExecution.executedPlan(QueryExecution.scala:371)
+  at org.apache.spark.sql.execution.QueryExecution.simpleString(QueryExecution.scala:460)
+  at org.apache.spark.sql.execution.QueryExecution.org$apache$spark$sql$execution$QueryExecution$$explainString(QueryExecution.scala:505)
+  at org.apache.spark.sql.execution.QueryExecution.explainString(QueryExecution.scala:466)
+  at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:214)
+  at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:352)
+  at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:189)
+  at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+  at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+  at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+  at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+  at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:189)
+  at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:375)
+  at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:188)
+  at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)
+  at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:130)
+  at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:317)
+  at org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2322)
+  at org.apache.spark.sql.classic.Dataset.head(Dataset.scala:1461)
+  at org.apache.spark.sql.Dataset.take(Dataset.scala:2917)
+  at org.apache.spark.sql.classic.Dataset.getRows(Dataset.scala:338)
+  at org.apache.spark.sql.classic.Dataset.showString(Dataset.scala:374)
+  at org.apache.spark.sql.classic.Dataset.show(Dataset.scala:605)
+  at org.apache.spark.sql.Dataset.show(Dataset.scala:458)
+  at org.apache.spark.sql.Dataset.show(Dataset.scala:467)
+  ... 46 elided
+  Suppressed: org.apache.spark.util.Utils$OriginalTryStackTraceException: Full stacktrace of original doTryWithCallerStacktrace caller
+    at org.apache.spark.sql.errors.QueryExecutionErrors$.invalidInputInCastToNumberError(QueryExecutionErrors.scala:148)
+    at org.apache.spark.sql.catalyst.util.UTF8StringUtils$.withException(UTF8StringUtils.scala:51)
+    at org.apache.spark.sql.catalyst.util.UTF8StringUtils$.toIntExact(UTF8StringUtils.scala:34)
+    at org.apache.spark.sql.catalyst.expressions.Cast.$anonfun$castToInt$2(Cast.scala:923)
+    at org.apache.spark.sql.catalyst.expressions.Cast.$anonfun$castToInt$2$adapted(Cast.scala:923)
+    at org.apache.spark.sql.catalyst.expressions.Cast.buildCast(Cast.scala:671)
+    at org.apache.spark.sql.catalyst.expressions.Cast.$anonfun$castToInt$1(Cast.scala:923)
+    at org.apache.spark.sql.catalyst.expressions.Cast.nullSafeEval(Cast.scala:1348)
+    at org.apache.spark.sql.catalyst.expressions.UnaryExpression.eval(Expression.scala:610)
+    at org.apache.spark.sql.catalyst.expressions.ToPrettyString.eval(ToPrettyString.scala:57)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.tryFold(expressions.scala:65)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.constantFolding(expressions.scala:95)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.$anonfun$constantFolding$4(expressions.scala:108)
+    at org.apache.spark.sql.catalyst.trees.UnaryLike.mapChildren(TreeNode.scala:1268)
+    at org.apache.spark.sql.catalyst.trees.UnaryLike.mapChildren$(TreeNode.scala:1267)
+    at org.apache.spark.sql.catalyst.expressions.UnaryExpression.mapChildren(Expression.scala:596)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.constantFolding(expressions.scala:108)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$$anonfun$apply$1.$anonfun$applyOrElse$1(expressions.scala:117)
+    at org.apache.spark.sql.catalyst.plans.QueryPlan.$anonfun$mapExpressions$1(QueryPlan.scala:264)
+    at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+    at org.apache.spark.sql.catalyst.plans.QueryPlan.transformExpression$1(QueryPlan.scala:264)
+    at org.apache.spark.sql.catalyst.plans.QueryPlan.recursiveTransform$1(QueryPlan.scala:276)
+    at org.apache.spark.sql.catalyst.plans.QueryPlan.$anonfun$mapExpressions$4(QueryPlan.scala:282)
+    at scala.collection.immutable.List.map(List.scala:236)
+    at scala.collection.immutable.List.map(List.scala:79)
+    at org.apache.spark.sql.catalyst.plans.QueryPlan.recursiveTransform$1(QueryPlan.scala:282)
+    at org.apache.spark.sql.catalyst.plans.QueryPlan.$anonfun$mapExpressions$5(QueryPlan.scala:287)
+    at org.apache.spark.sql.catalyst.trees.TreeNode.mapProductIterator(TreeNode.scala:337)
+    at org.apache.spark.sql.catalyst.plans.QueryPlan.mapExpressions(QueryPlan.scala:287)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$$anonfun$apply$1.applyOrElse(expressions.scala:117)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$$anonfun$apply$1.applyOrElse(expressions.scala:116)
+    at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:495)
+    at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+    at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:495)
+    at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:37)
+    at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:360)
+    at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:356)
+    at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+    at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:37)
+    at org.apache.spark.sql.catalyst.trees.TreeNode.transformWithPruning(TreeNode.scala:461)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.apply(expressions.scala:116)
+    at org.apache.spark.sql.catalyst.optimizer.ConstantFolding$.apply(expressions.scala:50)
+    at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+    at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+    at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+    at scala.collection.immutable.List.foldLeft(List.scala:79)
+    at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+    at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+    at scala.collection.immutable.List.foreach(List.scala:323)
+    at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+    at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+    at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+    at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+    at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyOptimizedPlan$2(QueryExecution.scala:319)
+    at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+    at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$3(QueryExecution.scala:410)
+    at org.apache.spark.sql.execution.QueryExecution.withQueryExecutionId(QueryExecution.scala:429)
+    at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:410)
+    at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:872)
+    at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:409)
+    at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)
+    at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:408)
+    at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyOptimizedPlan$1(QueryExecution.scala:315)
+    at scala.util.Try$.apply(Try.scala:217)
+    at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1407)
+    at org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1457)
+    at org.apache.spark.util.LazyTry.get(LazyTry.scala:61)
+    at org.apache.spark.sql.execution.QueryExecution.$anonfun$optimizedPlan$1(QueryExecution.scala:330)
+    at org.apache.spark.sql.execution.QueryExecution.withAbortTransactionOnFailure(QueryExecution.scala:632)
+    at org.apache.spark.sql.execution.QueryExecution.optimizedPlan(QueryExecution.scala:330)
+    at org.apache.spark.sql.execution.QueryExecution.assertOptimized(QueryExecution.scala:333)
+    at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyExecutedPlan$1(QueryExecution.scala:356)
+    at scala.util.Try$.apply(Try.scala:217)
+    at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1407)
+    at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+    at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+    at org.apache.spark.util.LazyTry.get(LazyTry.scala:61)
+    at org.apache.spark.sql.execution.QueryExecution.$anonfun$executedPlan$1(QueryExecution.scala:371)
+    at org.apache.spark.sql.execution.QueryExecution.withAbortTransactionOnFailure(QueryExecution.scala:632)
+    at org.apache.spark.sql.execution.QueryExecution.executedPlan(QueryExecution.scala:371)
+    at org.apache.spark.sql.execution.QueryExecution.simpleString(QueryExecution.scala:451)
+    ... 69 more
+
+
+scala> Pasting file ch08_05_what_s_new_in_spark_4.scala...
+// Exiting paste mode... now interpreting.
++-----+
+|value|
++-----+
+| NULL|
++-----+
+
+
+
+scala> 

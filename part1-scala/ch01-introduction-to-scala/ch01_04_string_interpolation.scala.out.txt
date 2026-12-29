@@ -1,0 +1,3 @@
+Customer: Priya
+Total items: 6
+Order amount: $46.50

@@ -1,0 +1,3 @@
+(Vancouver,85.0)
+(Toronto,220.0)
+(Calgary,90.0)
