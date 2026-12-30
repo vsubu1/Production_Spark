@@ -1,4 +1,9 @@
-# Spark, Scala, PySpark and Hive: Book Code
+# Production Spark: Book Code
+
+Code for *Production Spark: Scala, PySpark and Hive for Data Engineers* by Subramanian Venkataraman. Available on Amazon: 
+[Kindle](https://www.amazon.com/dp/B0HY5V95QZ), 
+[paperback](https://www.amazon.com/dp/B0HY6KRTX7) and 
+[hardcover](https://www.amazon.com/dp/B0HY5YKD8J).
 
 This repository has the code of every listing in the book, the output of running it, and the full Spark shell session for each chapter.
 
